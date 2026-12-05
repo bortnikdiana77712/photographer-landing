@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Prata&display=swap">
-<link rel="preload" as="image" href="img/hero-900.webp" imagesrcset="img/hero-900.webp 900w, img/hero-1600.webp 1600w" imagesizes="(min-width: 900px) 60vw, 100vw">
+<link rel="preload" as="image" href="assets/images/cover/hero-900.webp" imagesrcset="assets/images/cover/hero-900.webp 900w, assets/images/cover/hero-1600.webp 1600w" imagesizes="(min-width: 900px) 60vw, 100vw">
 <style>
 /* Журнальная полоса: 4 колонки с тонкими линиями на всю страницу (на телефоне 2).
    Обложка, коллаж 4 × 2, шаги, «почему я», цены на винной полосе, отзывы, контакты.
@@ -435,7 +435,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <main id="top">
   <!-- обложка -->
   <section class="cover" id="cover" aria-label="Первый экран">
-    <img class="cover__img" src="img/hero-900.webp" srcset="img/hero-900.webp 900w, img/hero-1600.webp 1600w"
+    <img class="cover__img" src="assets/images/cover/hero-900.webp" srcset="assets/images/cover/hero-900.webp 900w, assets/images/cover/hero-1600.webp 1600w"
          sizes="(min-width: 900px) 60vw, 100vw" width="1600" height="2400" fetchpriority="high"
          alt="Чёрно-белый кадр: девушка сидит на полу студии, на стене блики света">
     <div class="cover__rules" aria-hidden="true"><i></i></div>
@@ -469,18 +469,18 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       </header>
 
       <div class="collage">
-        <figure class="cell"><img src="img/w1-800.webp" width="800" height="1200" loading="lazy" decoding="async" style="object-position:50% 22%" alt="Девушка с ретро-телефоном в тёплом свете"><figcaption class="tag">Тёплый свет</figcaption></figure>
-        <figure class="cell"><img src="img/w2-800.webp" width="800" height="1000" loading="lazy" decoding="async" style="object-position:50% 30%" alt="Чёрно-белый крупный портрет девушки"><figcaption class="tag">Крупный план</figcaption></figure>
-        <figure class="cell"><img src="img/w5-800.webp" width="800" height="1200" loading="lazy" decoding="async" style="object-position:50% 24%" alt="Девушка в сером платье у торшера в интерьерной студии"><figcaption class="tag">Студия</figcaption></figure>
-        <figure class="cell"><img src="img/w4-800.webp" width="800" height="1176" loading="lazy" decoding="async" style="object-position:35% 45%" alt="Чёрно-белый кадр: девушка смеётся, лёжа на полу"><figcaption class="tag">Живая эмоция</figcaption></figure>
-        <figure class="cell"><img src="img/w7-800.webp" width="800" height="982" loading="lazy" decoding="async" style="object-position:50% 35%" alt="Чёрно-белый кадр на старой лестнице с коваными перилами"><figcaption class="tag">Необычный ракурс</figcaption></figure>
-        <figure class="cell"><img src="img/w3-800.webp" width="800" height="1000" loading="lazy" decoding="async" style="object-position:50% 50%" alt="Девушка в джинсах сидит на светлом полу студии"><figcaption class="tag">Светлая студия</figcaption></figure>
+        <figure class="cell"><img src="assets/images/gallery/w1-800.webp" width="800" height="1200" loading="lazy" decoding="async" style="object-position:50% 22%" alt="Девушка с ретро-телефоном в тёплом свете"><figcaption class="tag">Тёплый свет</figcaption></figure>
+        <figure class="cell"><img src="assets/images/gallery/w2-800.webp" width="800" height="1000" loading="lazy" decoding="async" style="object-position:50% 30%" alt="Чёрно-белый крупный портрет девушки"><figcaption class="tag">Крупный план</figcaption></figure>
+        <figure class="cell"><img src="assets/images/gallery/w5-800.webp" width="800" height="1200" loading="lazy" decoding="async" style="object-position:50% 24%" alt="Девушка в сером платье у торшера в интерьерной студии"><figcaption class="tag">Студия</figcaption></figure>
+        <figure class="cell"><img src="assets/images/gallery/w4-800.webp" width="800" height="1176" loading="lazy" decoding="async" style="object-position:35% 45%" alt="Чёрно-белый кадр: девушка смеётся, лёжа на полу"><figcaption class="tag">Живая эмоция</figcaption></figure>
+        <figure class="cell"><img src="assets/images/gallery/w7-800.webp" width="800" height="982" loading="lazy" decoding="async" style="object-position:50% 35%" alt="Чёрно-белый кадр на старой лестнице с коваными перилами"><figcaption class="tag">Необычный ракурс</figcaption></figure>
+        <figure class="cell"><img src="assets/images/gallery/w3-800.webp" width="800" height="1000" loading="lazy" decoding="async" style="object-position:50% 50%" alt="Девушка в джинсах сидит на светлом полу студии"><figcaption class="tag">Светлая студия</figcaption></figure>
         <aside class="cell want" aria-label="Записаться на съёмку">
           <p class="eyebrow"><span class="dash" aria-hidden="true"></span>Понравился стиль?</p>
           <h3>Хочу <em>так&nbsp;же</em></h3>
           <button type="button" class="btn" data-book>Записаться</button>
         </aside>
-        <figure class="cell"><img src="img/w8-800.webp" width="800" height="1000" loading="lazy" decoding="async" style="object-position:50% 30%" alt="Чёрно-белый кадр: девушка в чёрном костюме на стуле в светлой студии оглядывается через плечо"><figcaption class="tag">Минимализм</figcaption></figure>
+        <figure class="cell"><img src="assets/images/gallery/w8-800.webp" width="800" height="1000" loading="lazy" decoding="async" style="object-position:50% 30%" alt="Чёрно-белый кадр: девушка в чёрном костюме на стуле в светлой студии оглядывается через плечо"><figcaption class="tag">Минимализм</figcaption></figure>
       </div>
     </div>
   </section>
@@ -502,9 +502,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
         <figure class="stack">
           <div class="stack__media">
-            <img class="stack__main" src="img/proc-700.webp" srcset="img/proc-700.webp 700w, img/proc-1200.webp 1200w" sizes="(min-width: 900px) 40vw, 86vw"
+            <img class="stack__main" src="assets/images/process/proc-700.webp" srcset="assets/images/process/proc-700.webp 700w, assets/images/process/proc-1200.webp 1200w" sizes="(min-width: 900px) 40vw, 86vw"
                  width="1200" height="1800" loading="lazy" decoding="async" alt="Девушка в джинсах тянется вверх, на стене студии блики света">
-            <video class="stack__in stack__in--video" src="img/backstage.mp4" poster="img/backstage-poster.webp" width="548" height="940" muted loop playsinline preload="metadata" aria-label="Бэкстейдж со съёмки: девушка танцует и позирует в светлой студии"></video>
+            <video class="stack__in stack__in--video" src="assets/video/backstage.mp4" poster="assets/images/process/backstage-poster.webp" width="548" height="940" muted loop playsinline preload="metadata" aria-label="Бэкстейдж со съёмки: девушка танцует и позирует в светлой студии"></video>
           </div>
           <figcaption><span>Так выглядит съёмка изнутри</span></figcaption>
         </figure>
@@ -523,7 +523,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
       <div class="about">
         <figure>
-          <img src="img/about-640.webp" srcset="img/about-640.webp 640w, img/about-1000.webp 1000w" sizes="(min-width: 900px) 24vw, 92vw"
+          <img src="assets/images/about/about-640.webp" srcset="assets/images/about/about-640.webp 640w, assets/images/about/about-1000.webp 1000w" sizes="(min-width: 900px) 24vw, 92vw"
                width="1000" height="1500" loading="lazy" decoding="async" alt="Валерия Бортник в бежевом жакете">
           <figcaption>Валерия Бортник, фотограф и контент-креатор</figcaption>
         </figure>
@@ -596,17 +596,17 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <div class="reviews">
         <figure class="stack stack--rev">
           <div class="stack__media">
-            <img class="stack__main" src="img/rev-700.webp" srcset="img/rev-700.webp 700w, img/rev-1200.webp 1200w" sizes="(min-width: 900px) 40vw, 86vw"
+            <img class="stack__main" src="assets/images/reviews/rev-700.webp" srcset="assets/images/reviews/rev-700.webp 700w, assets/images/reviews/rev-1200.webp 1200w" sizes="(min-width: 900px) 40vw, 86vw"
                  width="1200" height="1800" loading="lazy" decoding="async" alt="Девушка в солнечных бликах у светлой стены">
-            <img class="stack__in2" src="img/rev-in1-600.webp" width="600" height="750" loading="lazy" decoding="async" alt="Портрет девушки с сухими цветами">
-            <img class="stack__in" src="img/rev-in2-600.webp" width="600" height="900" loading="lazy" decoding="async" alt="Чёрно-белый портрет девушки с развевающимися волосами">
+            <img class="stack__in2" src="assets/images/reviews/rev-in1-600.webp" width="600" height="750" loading="lazy" decoding="async" alt="Портрет девушки с сухими цветами">
+            <img class="stack__in" src="assets/images/reviews/rev-in2-600.webp" width="600" height="900" loading="lazy" decoding="async" alt="Чёрно-белый портрет девушки с развевающимися волосами">
           </div>
         </figure>
 
         <div class="chat">
           <p class="chat__note eyebrow"><span class="dash" aria-hidden="true"></span>Из переписки после съёмок</p>
           <div class="msg">
-            <img class="msg__ava" src="img/rev-in1-600.webp" width="600" height="750" loading="lazy" decoding="async" style="object-position:50% 22%" alt="">
+            <img class="msg__ava" src="assets/images/reviews/rev-in1-600.webp" width="600" height="750" loading="lazy" decoding="async" style="object-position:50% 22%" alt="">
             <div class="msg__body"><p class="msg__bubble">Валерия, спасибо вам огромное за такие чудесные фотографии 🔥 Второй день налюбоваться не могу. Думала, не получится, так как никогда до этого на фотосессии не была, но с вами было очень комфортно. Вы очень милая девушка и классный фотограф. Спасибо за ваш труд и прекрасный результат, всё только благодаря вам 🥰</p><p class="msg__meta">После первой фотосессии</p></div>
           </div>
         </div>
@@ -620,7 +620,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <div class="final__top">
         <h2 id="contacts-title"><em>Напиши</em> мне</h2>
         <figure class="final__me">
-          <img src="img/me-bw-800.webp" width="800" height="1205" loading="lazy" decoding="async" style="object-position:50% 30%" alt="Чёрно-белый портрет Валерии Бортник, взгляд в сторону">
+          <img src="assets/images/contacts/me-bw-800.webp" width="800" height="1205" loading="lazy" decoding="async" style="object-position:50% 30%" alt="Чёрно-белый портрет Валерии Бортник, взгляд в сторону">
         </figure>
         <p class="final__lead">Расскажи, какую съёмку хочешь, и мы придумаем её вместе.</p>
         <div class="final__actions">
@@ -640,9 +640,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <!-- окно записи: открывается у любой кнопки «Записаться» -->
 <dialog class="book" id="book" aria-labelledby="book-title">
   <div class="book__in">
-    <figure class="book__photo"><img src="img/book-red-800.webp" width="800" height="1200" loading="lazy" decoding="async" style="object-position:50% 38%" alt="Валерия Бортник в красном платье сидит на ступеньках"></figure>
+    <figure class="book__photo"><img src="assets/images/booking/book-red-800.webp" width="800" height="1200" loading="lazy" decoding="async" style="object-position:50% 38%" alt="Валерия Бортник в красном платье сидит на ступеньках"></figure>
     <div class="book__body">
-      <div class="book__head"><img class="book__ava" src="img/ava-red-192.webp" width="192" height="192" loading="lazy" decoding="async" alt=""><p class="eyebrow"><span class="dash" aria-hidden="true"></span>Запись на фотосессию</p></div>
+      <div class="book__head"><img class="book__ava" src="assets/images/booking/ava-red-192.webp" width="192" height="192" loading="lazy" decoding="async" alt=""><p class="eyebrow"><span class="dash" aria-hidden="true"></span>Запись на фотосессию</p></div>
       <h2 id="book-title">Где тебе удобнее <em>написать</em>?</h2>
       <p class="book__lead">Не знаешь, с чего начать? Пришли пару кадров, которые тебе нравятся. По ним я пойму, что тебе близко, и предложу, как это снять.</p>
       <ul class="book__list">
