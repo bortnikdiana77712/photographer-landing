@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Валерия Бортник, фотограф в Минске: светлые портреты и лайфстайл без постановки.">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Валерия Бортник, фотограф</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Prata&display=swap">
+<link rel="preload" as="image" href="img/hero-900.webp" imagesrcset="img/hero-900.webp 900w, img/hero-1600.webp 1600w" imagesizes="(min-width: 900px) 60vw, 100vw">
+<style>
+/* Журнальная полоса: 4 колонки с тонкими линиями на всю страницу (на телефоне 2).
+   Обложка, коллаж 4 × 2, шаги, «почему я», цены на винной полосе, отзывы, контакты.
+   Один акцент на блок. Единый светлый вид намеренно: бриф запрещает тёмный фон на всю страницу. */
+:root{
+  --paper:#F3EEE6;            /* кремовый фон */
+  --paper-0:rgba(243,238,230,0);
+  --paper-8:rgba(243,238,230,.86);
+  --ink:#1B1818;              /* графит */
+  --ink-2:#5F5753;
+  --wine:#561A25;             /* акцент */
+  --wine-2:#43131C;
+  --linen:#CDB79A;
+  --linen-soft:#E6DCCD;
+  --haze:#DAD6CF;             /* разделители */
+  --ghost:#BCB3A9;            /* текст до проявления */
+  --rule:rgba(27,24,24,.075); /* линии сетки на фоне */
+  --rule-photo:rgba(27,24,24,.13);
+  --rule-wine:rgba(243,238,230,.14);
+  --on-wine:#F3EEE6;
+  --on-wine-2:rgba(243,238,230,.74);
+  --card:#FBF8F2;            /* пузыри сообщений */
+  --veil:rgba(27,24,24,.62);  /* затемнение под окном записи */
+  --draft:#FFF4C2; --draft-ink:#5A4300;
+  --cover-bg:linear-gradient(180deg,#C3C3C3 0%,#D2D2D2 12.5%,#D4D4D4 25%,#CCCCCC 37.5%,#BDBDBD 50%,#B6B6B6 62.5%,#A6A6A6 75%,#9F9F9F 87.5%,#9E9E9E 100%);
+
+  --f-name:"Prata","Playfair Display",Georgia,serif;
+  --f-display:"Playfair Display",Georgia,"Times New Roman",serif;
+  --f-text:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+
+  --gl:max(16px,env(safe-area-inset-left,0px));
+  --gr:max(16px,env(safe-area-inset-right,0px));
+  --bar:60px;
+  --z:clamp(1px,calc(1px + (100vw - 1440px) * .000769),1.7px);
+  --maxw:calc(1230 * var(--z));
+  --EX:.15;
+  color-scheme:light;
+}
+@media (min-width:900px){
+  :root{--gl:max(48px,env(safe-area-inset-left,0px));--gr:max(48px,env(safe-area-inset-right,0px));--bar:76px}
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.6 var(--f-text);-webkit-font-smoothing:antialiased}
+main{position:relative;z-index:1;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p,ol,ul,figure,blockquote{margin:0}
+h1,h2,h3{font-weight:400;text-wrap:balance}
+em{font-style:italic}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+
+/* ---------- тонкие линии сетки на фоне всей страницы ---------- */
+.rules{position:fixed;inset:0;z-index:0;pointer-events:none;padding-left:var(--gl);padding-right:var(--gr)}
+.rules i,.cover__rules i,.prices__rules i{display:block;height:100%;max-width:var(--maxw);margin:0 auto;
+  background:linear-gradient(var(--c),var(--c)) 50% 0/1px 100% no-repeat}
+.rules i{--c:var(--rule)}
+@media (min-width:900px){
+  .rules i,.cover__rules i,.prices__rules i{
+    background:linear-gradient(var(--c),var(--c)) 25% 0/1px 100% no-repeat,
+               linear-gradient(var(--c),var(--c)) 50% 0/1px 100% no-repeat,
+               linear-gradient(var(--c),var(--c)) 75% 0/1px 100% no-repeat}
+}
+
+/* ---------- мелкие подписи ---------- */
+.eyebrow{font:500 11px/1.3 var(--f-text);letter-spacing:.16em;text-transform:uppercase}
+.dash{display:inline-block;width:18px;height:1px;background:var(--wine);margin-right:10px;vertical-align:.3em}
+.draft{display:inline-block;background:var(--draft);color:var(--draft-ink);border:1px dashed var(--draft-ink);
+  font:400 11px/1.35 var(--f-text);letter-spacing:0;text-transform:none;padding:4px 7px}
+.tag{position:absolute;z-index:2;left:8px;bottom:8px;background:var(--paper);color:var(--ink);
+  font:500 9px/1 var(--f-text);letter-spacing:.14em;text-transform:uppercase;padding:5px 6px 4px}
+
+/* ---------- кнопка «Записаться» и выбор, куда написать ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;
+  background:var(--wine);color:var(--on-wine);text-decoration:none;white-space:nowrap;border:0;cursor:pointer;
+  font:500 12px/1 var(--f-text);letter-spacing:.16em;text-transform:uppercase;transition:background-color .2s}
+.btn:hover{background:var(--wine-2)}
+.btn--light{background:var(--paper);color:var(--wine)}
+.btn--light:hover{background:var(--linen-soft)}
+html.has-modal{overflow:hidden}
+.book{border:0;padding:0;margin:auto;width:min(940px,calc(100% - 32px));max-width:none;max-height:calc(100svh - 32px);overflow:auto;
+  background:var(--paper);color:var(--ink);border-radius:22px}
+.book::backdrop{background:var(--veil)}
+.book[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(18px)}}
+.book__in{position:relative;display:grid}
+.book__photo{height:150px;overflow:hidden;background:var(--haze)}
+.book__head{display:flex;align-items:center;gap:12px;padding-right:52px}
+.book__ava{display:none;width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
+.book__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.book__close{position:absolute;z-index:2;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);
+  background:var(--paper);color:var(--ink);font:300 22px/1 var(--f-text);cursor:pointer;display:grid;place-items:center}
+.book__close:hover{background:var(--ink);color:var(--paper)}
+.book__body{padding:22px 20px calc(26px + env(safe-area-inset-bottom,0px));display:grid;gap:14px;align-content:start}
+.book__body h2{font:400 clamp(32px,8.6vw,54px)/1.02 var(--f-display);letter-spacing:-.025em}
+.book__body h2 em{color:var(--wine)}
+.book__lead{color:var(--ink-2);font-size:15px;max-width:36ch;text-wrap:pretty}
+.book__list{list-style:none;padding:0;margin-top:6px;border-bottom:1px solid var(--haze)}
+.book__list li{border-top:1px solid var(--haze)}
+.book__opt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 16px;padding:16px 0;text-decoration:none}
+.book__opt b{font:400 clamp(26px,7vw,34px)/1.05 var(--f-display)}
+.book__opt small{grid-column:1;font:400 13px/1.3 var(--f-text);color:var(--ink-2)}
+.book__arr{grid-column:2;grid-row:1/3;width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font-size:17px;transition:background-color .2s,color .2s}
+a.book__opt:hover b{color:var(--wine)}
+a.book__opt:hover .book__arr{background:var(--wine);border-color:var(--wine);color:var(--on-wine)}
+.book__opt .draft{grid-column:1;justify-self:start}
+@media (max-width:759px){
+  .book{width:calc(100% - 24px);margin:auto;max-height:calc(100svh - 24px)}
+  .book__photo{display:none}
+  .book__ava{display:block}
+}
+@media (min-width:760px){
+  .book__in{grid-template-columns:38% minmax(0,1fr)}
+  .book__photo{height:auto;min-height:100%}
+  .book__body{padding:52px 48px 44px;gap:16px}
+  .book__close{top:18px;right:18px}
+}
+
+/* ---------- меню ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--paper)}
+.bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;padding-left:var(--gl);padding-right:var(--gr);
+  border-bottom:1px solid transparent;transition:background-color .3s,border-color .3s}
+.bar.is-solid{background:var(--paper);border-bottom-color:var(--haze)}
+.bar__in{max-width:var(--maxw);height:var(--bar);margin:0 auto;display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px}
+.logo{font:400 19px/1 var(--f-name);text-decoration:none;white-space:nowrap}
+.nav{display:none}
+.bar .btn{min-height:42px;padding:0 20px;justify-self:end;transition:background-color .2s,opacity .3s,visibility .3s}
+.bar.cta-off .btn{opacity:0;visibility:hidden}
+
+/* ---------- обложка ---------- */
+.cover{position:relative;z-index:1;min-height:100vh;min-height:100svh;overflow:hidden;background:var(--cover-bg);
+  padding-left:max(var(--gl),calc((100% - var(--maxw)) / 2));padding-right:max(var(--gr),calc((100% - var(--maxw)) / 2));
+  padding-top:calc(var(--bar) + 10px);padding-bottom:18px;
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto auto;row-gap:14px}
+.cover__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 100%}
+.cover::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,var(--paper-0) 45%,rgba(243,238,230,.05) 52%,rgba(243,238,230,.14) 59%,rgba(243,238,230,.28) 66%,rgba(243,238,230,.48) 73%,rgba(243,238,230,.68) 79%,rgba(243,238,230,.84) 85%,rgba(243,238,230,.95) 92%,var(--paper) 100%)}
+.cover__rules{position:absolute;inset:0;z-index:1;pointer-events:none;padding-left:var(--gl);padding-right:var(--gr)}
+.cover__rules i{--c:var(--rule-photo)}
+.cv{position:relative;z-index:2}
+.cv-meta{display:flex;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--rule-photo)}
+.cv-meta span{white-space:nowrap}
+.cover h1{grid-row:2;font:400 clamp(38px,10.4vw,64px)/1.02 var(--f-display);letter-spacing:-.02em;margin-top:6px}
+.cover h1 span{white-space:nowrap}
+.cover h1 .l3{display:block;padding-left:.9em}
+.cover h1 em{color:var(--wine)}
+.cv-sub{grid-row:3;justify-self:end;text-align:right;max-width:21ch;margin-top:6px;font:400 17px/1.38 var(--f-display);color:var(--ink)}
+.cv-name{grid-row:5;font:400 10.5vw/1 var(--f-name);letter-spacing:-.01em;white-space:nowrap}
+.cv-cta{grid-row:6;display:grid;gap:10px;justify-items:start}
+.cv-cta small{font:400 12px/1.3 var(--f-text);letter-spacing:.04em;color:var(--ink)}
+.cv-side,.cv-scroll,.d-only{display:none}
+.fade{animation:fade 1.1s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.12s}.d2{animation-delay:.3s}.d3{animation-delay:.5s}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}}
+
+/* ---------- секции ---------- */
+.sec{position:relative;padding-left:var(--gl);padding-right:var(--gr);padding-block:72px}
+.wrap{max-width:var(--maxw);margin:0 auto}
+.head{display:grid;gap:14px;margin-bottom:28px;padding-top:18px;border-top:1px solid var(--haze)}
+.head h2{font:400 clamp(44px,11.5vw,132px)/.96 var(--f-display);letter-spacing:-.03em}
+.head h2.long{font-size:clamp(34px,8.6vw,88px);line-height:1.02;letter-spacing:-.025em}
+.head h2 em{color:var(--wine)}
+.head__aside{display:grid;gap:12px;justify-items:start}
+.lead{font-size:16px;line-height:1.55;color:var(--ink-2);max-width:34ch}
+.more{font:400 14px/1.3 var(--f-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.more:hover{color:var(--wine)}
+
+/* работы: коллаж 4 × 2 без зазоров, плашка в третьей ячейке второго ряда */
+.collage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cell{position:relative;aspect-ratio:4/5;max-width:100%;overflow:hidden;background:var(--haze)}
+.cell>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.want{background:transparent;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:14px}
+.want h3{font:400 clamp(28px,7.6vw,58px)/1 var(--f-display);letter-spacing:-.02em}
+.want h3 em{color:var(--wine)}
+.want .btn{min-height:44px;padding:0 18px;align-self:start}
+
+/* как проходит: шаги и «фото в фото» */
+.steps{list-style:none;padding:0;display:grid}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 16px;padding-block:22px;border-top:1px solid var(--haze)}
+.step:last-child{border-bottom:1px solid var(--haze)}
+.step b{grid-row:1/3;font:400 44px/1 var(--f-display);color:var(--wine);font-variant-numeric:lining-nums}
+.step h3{font:400 26px/1.15 var(--f-display)}
+.step p{color:var(--ink-2);max-width:44ch}
+.stack{margin-top:40px}
+.stack__media{position:relative;padding:0 14% 12% 0}
+.stack__main{width:100%;aspect-ratio:4/5;object-fit:cover}
+.stack__in{position:absolute;right:0;bottom:0;width:42%;aspect-ratio:2/3;object-fit:cover;border:7px solid var(--paper)}
+.stack__in--video{height:auto;aspect-ratio:548/940;background:var(--haze);display:block}
+.stack figcaption{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px;color:var(--ink-2);font-size:13px}
+.stack--rev .stack__media{padding:10% 0 12% 12%}
+.stack--rev .stack__in{width:38%}
+.stack--rev .stack__in2{position:absolute;left:0;top:0;width:34%;aspect-ratio:4/5;object-fit:cover;border:7px solid var(--paper)}
+
+/* почему я: проявление текста, фото, преимущества строками */
+.reveal{font:400 clamp(30px,8.4vw,64px)/1.14 var(--f-display);letter-spacing:-.02em;max-width:17em;margin-bottom:48px}
+.reveal .w{color:var(--ghost);transition:color .35s ease}
+.reveal .w.on{color:var(--ink)}
+.about{display:grid;gap:36px}
+.about figure{position:relative}
+.about figure img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%}
+.about figcaption{margin-top:12px;font-size:13px;color:var(--ink-2)}
+.about .draft{position:absolute;left:8px;top:8px}
+.perks{display:grid}
+.perk{display:grid;gap:8px;align-content:start;padding-block:20px 24px;border-top:1px solid var(--haze)}
+.perk h3{font:400 24px/1.2 var(--f-display)}
+.perk p{color:var(--ink-2);font-size:15px;max-width:40ch}
+
+/* цены: винная полоса */
+.prices{background:var(--wine);color:var(--on-wine);overflow:hidden}
+.prices__rules{position:absolute;inset:0;pointer-events:none;padding-left:var(--gl);padding-right:var(--gr)}
+.prices__rules i{--c:var(--rule-wine)}
+.prices .wrap{position:relative}
+.prices .head{border-top-color:var(--rule-wine)}
+.prices .head h2 em{color:var(--linen)}
+.offers{display:grid;gap:44px}
+.offer{display:grid;gap:12px;align-content:start}
+.offer__label{font:500 12px/1.3 var(--f-text);letter-spacing:.16em;text-transform:uppercase;color:var(--on-wine-2)}
+.price{font:400 clamp(72px,20vw,148px)/.9 var(--f-display);letter-spacing:-.03em;font-variant-numeric:lining-nums}
+.price small{font:400 .22em/1 var(--f-text);letter-spacing:.14em;margin-left:.3em;vertical-align:.25em}
+.incl{list-style:none;padding:0;margin-top:6px}
+.incl li{padding:11px 0;border-top:1px solid var(--rule-wine);font-size:15px}
+.incl li:last-child{border-bottom:1px solid var(--rule-wine)}
+.incl li.muted{color:var(--on-wine-2)}
+.offer .draft{justify-self:start}
+.prices__cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:44px}
+.prices__cta small{font-size:13px;color:var(--on-wine-2)}
+
+/* отзывы */
+.reviews-sec{padding-bottom:40px}
+.reviews{display:grid;gap:40px}
+.chat{display:grid;gap:20px;align-content:center}
+.chat__note{color:var(--ink-2)}
+.msg{display:flex;align-items:flex-end;gap:12px;max-width:30em}
+.msg--r{flex-direction:row-reverse;justify-self:end}
+.msg__ava{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
+.msg__body{min-width:0}
+.msg__bubble{background:var(--card);border:1px solid var(--haze);border-radius:20px 20px 20px 6px;padding:14px 18px;font:400 16px/1.5 var(--f-text);color:var(--ink)}
+.msg--r .msg__bubble{border-radius:20px 20px 6px 20px}
+.msg__meta{margin-top:8px;font:500 10px/1 var(--f-text);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.msg--r .msg__meta{text-align:right}
+
+/* контакты */
+.final{padding-top:40px;padding-bottom:24px}
+.final h2{font:400 clamp(68px,19vw,250px)/.9 var(--f-display);letter-spacing:-.04em;padding-bottom:.06em}
+.final h2 em{color:var(--wine)}
+.final__top{display:grid;grid-template-columns:minmax(0,1fr) 42%;grid-template-rows:auto 1fr auto;grid-template-areas:"h h" "lead me" "act me";gap:20px 16px;align-items:end;margin-bottom:40px}
+.final h2{grid-area:h}
+.final__me{grid-area:me}
+.final__me img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.final__me figcaption{margin-top:8px;font-size:12px;color:var(--ink-2)}
+.final__lead{grid-area:lead;font:400 clamp(19px,5vw,26px)/1.35 var(--f-display);max-width:20ch;align-self:end}
+.final__actions{grid-area:act;display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.giant{display:block;font:400 min(14.4vw,270px)/1.08 var(--f-name);letter-spacing:-.02em;text-decoration:none;white-space:nowrap;
+  padding-top:12px;padding-bottom:.06em;border-top:1px solid var(--ink)}
+.giant span{display:inline-block}
+.giant:hover{color:var(--wine)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:14px;color:var(--ink-2)}
+.foot a{text-decoration:none}
+
+/* ---------- планшет: фото рядом с текстом, а не на всю ширину ---------- */
+@media (min-width:560px) and (max-width:899px){
+  .process{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;align-items:start}
+  .process .stack{grid-column:1;grid-row:1;margin-top:0}
+  .process .steps{grid-column:2;grid-row:1}
+  .about{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;align-items:start}
+}
+
+/* ---------- телефон: длинный отзыв сворачивается, пузыри шире ---------- */
+@media (max-width:559px){
+  .msg{gap:10px}
+  .msg__ava{width:34px;height:34px}
+  .msg__bubble{font-size:15px;padding:12px 16px}
+}
+
+/* ---------- десктоп ---------- */
+@media (min-width:900px){
+  .bar__in{grid-template-columns:auto minmax(0,1fr) auto}
+  .nav{justify-self:center}
+  .logo{font-size:23px}
+  .nav{display:flex;gap:clamp(24px,3.2vw,56px);font:500 11px/1 var(--f-text);letter-spacing:.16em;text-transform:uppercase}
+  .nav a{text-decoration:none;padding:12px 0;white-space:nowrap;word-spacing:-.05em}
+  .nav a:hover{color:var(--wine)}
+  .bar .btn{grid-column:3;min-height:44px;padding:0 24px}
+
+
+  .sec{padding-block:120px}
+  .head{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:0;align-items:end;margin-bottom:40px;padding-top:24px}
+  .head h2{grid-column:1/4;padding-right:24px}
+  .head__aside{grid-column:4;padding-left:24px;align-self:end}
+
+  .collage{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .want{padding:28px}
+  .want .btn{min-height:48px;padding:0 28px}
+
+  .process{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .process .stack{grid-column:1/3;grid-row:1;margin:0 48px 0 0}
+  .process .steps{grid-column:3/5;grid-row:1;align-self:start}
+  .step{grid-template-columns:64px minmax(0,1fr);padding-block:30px}
+  .step b{font-size:60px}
+  .step h3{font-size:30px}
+
+  .reveal{margin-bottom:80px}
+  .about{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+  .about figure{grid-column:1;padding-right:24px}
+  .perks{grid-column:2/5;align-content:start;border-bottom:1px solid var(--haze)}
+  .perk{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:0;padding-block:28px 40px}
+  .perk h3{grid-column:1;font-size:28px;padding:0 24px}
+  .perk p{grid-column:2/4;font-size:16px;padding:6px 24px 0}
+
+  .offers{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+  .offer{padding-right:48px}
+  .offer:first-child{grid-column:1/3}
+  .offer:last-child{grid-column:3/5;padding-left:24px}
+  .prices__cta{margin-top:56px}
+
+  .reviews-sec{padding-bottom:64px}
+  .reviews{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+  .reviews .stack{grid-column:1/3;margin:0 48px 0 0}
+  .chat{grid-column:3/5;align-self:center}
+  .msg__bubble{font-size:17px;padding:16px 20px}
+
+  .final{padding-top:64px;padding-bottom:32px}
+  .final h2{font-size:min(10.6vw,200px);white-space:nowrap}
+  .final__top{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto auto auto;grid-template-areas:"h h h me" "lead lead . me" "act act act me";gap:28px 0;margin-bottom:56px}
+  .final__me{padding-left:24px}
+  .final__lead{max-width:26ch}
+}
+@media (min-width:900px) and (max-width:1099px){
+  .nav{gap:24px;letter-spacing:.08em}
+  .logo{font-size:19px}
+  .bar .btn{padding:0 18px}
+}
+/* планшет и небольшой ноутбук: фото лентой сверху, переписка под ними */
+@media (min-width:560px) and (max-width:1099px){
+  .reviews{grid-template-columns:minmax(0,1fr);gap:40px}
+  .reviews .stack{grid-column:auto;margin:0}
+  .stack--rev .stack__media{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:16px;padding:0}
+  .stack--rev .stack__main,.stack--rev .stack__in,.stack--rev .stack__in2{position:static;width:100%;border:0;grid-row:1}
+  .stack--rev .stack__in2{grid-column:1;align-self:start}
+  .stack--rev .stack__main{grid-column:2}
+  .stack--rev .stack__in{grid-column:3;align-self:end}
+  .chat{grid-column:auto;gap:24px}
+  .msg{max-width:34em}
+}
+@media (min-width:1100px){
+  .nav{letter-spacing:.18em}
+  .chat{gap:24px}
+  .msg{gap:16px;max-width:none}
+  .msg__ava{width:56px;height:56px}
+  .msg__bubble{font-size:clamp(19px,1.45vw,22px);line-height:1.6;padding:28px 32px;border-radius:28px 28px 28px 8px}
+  .msg__meta{margin-top:12px}
+}
+@media (max-width:899px) and (max-height:620px){
+  .cover{row-gap:10px;padding-bottom:14px}
+  .cv-meta{padding-bottom:8px}
+  .cover h1{font-size:34px}
+  .cv-sub{max-width:30ch;font-size:15px}
+  .cv-draft{display:none}
+}
+/* ---------- обложка в две колонки: компьютер ---------- */
+@media (min-width:900px){
+  .cover{min-height:620px;min-height:var(--ch);padding-top:calc(var(--bar) + 6px);padding-bottom:calc(40px + var(--ch) - var(--sh));
+    grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto auto 1fr auto auto;row-gap:0}
+  .cover::after{display:none}
+  /* фото ближе к тексту: свободное место делится между промежутком у текста (30%) и отступом справа (70%); на широком экране фото дополнительно сдвигается к тексту */
+  .cover{--sh:max(620px,100svh);--ch:max(var(--sh),min(calc(100svh + clamp(0px,(100vw - 1440px) * .27,150px)),calc(var(--maxw) * .62)));--wp:calc(var(--ch) * 1.4 * 2 / 3);--h1:clamp(52px,min(5.8vw,calc(var(--sh) * .105)),calc(104 * var(--z)));
+    --te:calc(max(var(--gl),(100vw - var(--maxw)) / 2) + 5.15 * var(--h1));
+    --m:max(0px,calc((100vw - var(--maxw)) / 2));
+    --r:max(0px,min(calc(var(--m) + max(0px,calc((100vw - var(--m) - var(--te) - var(--wp)) * .7)) + clamp(0px,(100vw - 1440px) * var(--EX),200px)),calc(100vw - var(--te) - var(--wp) * .8)));
+    background:linear-gradient(180deg,#A9A9A9 0%,#B9B9B9 6.25%,#C6C6C6 12.5%,#CECECE 18.75%,#CECECE 25%,#CCCCCC 31.25%,#C6C6C6 37.5%,#C3C3C3 43.75%,#C1C1C1 50%,#BCBCBC 56.25%,#B5B5B5 62.5%,#B2B2B2 68.75%,#B4B4B4 75%,#B9B9B9 81.25%,#C0C0C0 87.5%,#CACACA 93.75%,#D5D5D5 100%) right top / calc(var(--r) * 2) 100% no-repeat,linear-gradient(180deg,#CECECE 0%,#D2D2D2 6.25%,#D4D4D4 12.5%,#D3D3D3 18.75%,#D0D0D0 25%,#CCCCCC 31.25%,#C5C5C5 37.5%,#BEBEBE 43.75%,#BABABA 50%,#B6B6B6 56.25%,#B1B1B1 62.5%,#AAAAAA 68.75%,#A6A6A6 75%,#A3A3A3 81.25%,#A1A1A1 87.5%,#A0A0A0 93.75%,#9E9E9E 100%)}
+  .cover__img{inset:auto var(--r) 0 auto;width:auto;height:140%;aspect-ratio:2/3;max-width:none;object-position:50% 100%;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%),linear-gradient(270deg,transparent 0,#000 min(18%,var(--r)));-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 0,#000 24%),linear-gradient(270deg,transparent 0,#000 min(18%,var(--r)));mask-composite:intersect}
+  .cv-meta{grid-column:1/-1;grid-row:1}
+  .d-only{display:inline}
+  .cv-name{grid-column:2/-1;grid-row:2;justify-self:end;text-align:right;font-size:min(7.2vw,calc(var(--sh) * .13),calc(130 * var(--z)));line-height:1.05;margin-top:calc(var(--sh) * .03)}
+  .cover h1{grid-column:1/3;grid-row:3;align-self:center;font-size:var(--h1);line-height:.98;margin:28px 0}
+  .cover h1 span{display:block}
+  .cover h1 .l2{padding-left:1.1em}
+  .cover h1 .l3{padding-left:.5em}
+  .cv-sub{grid-column:1/3;grid-row:4;justify-self:start;text-align:left;max-width:26ch;font-size:calc(21 * var(--z));line-height:1.36;margin:0 0 calc(24 * var(--z))}
+  .cv-cta{grid-column:1/3;grid-row:5}
+  .cv-cta .btn{min-height:calc(54 * var(--z));padding:0 calc(36 * var(--z));font-size:calc(12 * var(--z))}
+  .cv-cta small{font-size:calc(12 * var(--z))}
+  .cover .eyebrow{font-size:calc(11 * var(--z))}
+  .cv-side{display:block;position:absolute;z-index:2;right:max(14px,min(calc(var(--m) - 34px),calc(var(--r) - 40px)));top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl}
+  .cv-scroll{display:flex;grid-column:4;grid-row:5;justify-self:end;align-self:end;gap:10px;text-decoration:none}
+  .cv-scroll:hover{color:var(--wine)}
+}
+/* широкий экран: шапка и обложка растут вместе со страницей, промежутки между логотипом, меню и кнопкой остаются примерно прежними */
+@media (min-width:1441px){
+  :root{--bar:calc(76 * var(--z))}
+  .logo{font-size:calc(23 * var(--z))}
+  .nav{gap:min(calc(46px + (100vw - 1440px) * .1),110px);font-size:calc(11 * var(--z))}
+  .bar .btn{min-height:calc(44 * var(--z));padding:0 calc(24 * var(--z));font-size:calc(12 * var(--z))}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .fade{animation:none}
+  .reveal .w{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="rules" aria-hidden="true"><i></i></div>
+
+<header class="bar" id="bar">
+  <div class="bar__in">
+    <a class="logo" href="#top">Валерия Бортник</a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#works">Работы</a>
+      <a href="#process">Съёмка</a>
+      <a href="#about">Почему я</a>
+      <a href="#prices">Цены</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <button type="button" class="btn" data-book>Записаться</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- обложка -->
+  <section class="cover" id="cover" aria-label="Первый экран">
+    <img class="cover__img" src="img/hero-900.webp" srcset="img/hero-900.webp 900w, img/hero-1600.webp 1600w"
+         sizes="(min-width: 900px) 60vw, 100vw" width="1600" height="2400" fetchpriority="high"
+         alt="Чёрно-белый кадр: девушка сидит на полу студии, на стене блики света">
+    <div class="cover__rules" aria-hidden="true"><i></i></div>
+
+    <p class="cv cv-meta eyebrow fade"><span>Фотограф · Минск</span><span>Портреты<span class="d-only"> · Лайфстайл</span></span></p>
+
+    <h1 class="cv fade d1"><span class="l1">Со мной</span> <span class="l2"><em>спокойно</em></span> <span class="l3">и&nbsp;красиво</span></h1>
+
+    <p class="cv cv-sub fade d2">Снимаю без постановки, даже если ты стесняешься камеры</p>
+
+    <p class="cv cv-name fade d1">Валерия Бортник</p>
+
+    <div class="cv cv-cta fade d3">
+      <button type="button" class="btn" data-book>Записаться</button>
+      <small>Фото за 3–7 дней · Отвечаю быстро</small>
+    </div>
+
+    <a class="cv cv-scroll eyebrow fade d3" href="#works">Работы <span aria-hidden="true">↓</span></a>
+    <span class="cv-side eyebrow fade d2" aria-hidden="true">Ч/б и цвет</span>
+  </section>
+
+  <!-- работы -->
+  <section class="sec" id="works" aria-labelledby="works-title">
+    <div class="wrap">
+      <header class="head">
+        <h2 id="works-title"><em>Живые</em> кадры</h2>
+        <div class="head__aside">
+          <p class="lead">Светлые портреты и лайфстайл. Естественно, живо, по-настоящему.</p>
+          <a class="more" href="https://www.instagram.com/ph_bortnik/" target="_blank" rel="noopener">Больше работ в Instagram ↗</a>
+        </div>
+      </header>
+
+      <div class="collage">
+        <figure class="cell"><img src="img/w1-800.webp" width="800" height="1200" loading="lazy" decoding="async" style="object-position:50% 22%" alt="Девушка с ретро-телефоном в тёплом свете"><figcaption class="tag">Тёплый свет</figcaption></figure>
+        <figure class="cell"><img src="img/w2-800.webp" width="800" height="1000" loading="lazy" decoding="async" style="object-position:50% 30%" alt="Чёрно-белый крупный портрет девушки"><figcaption class="tag">Крупный план</figcaption></figure>
+        <figure class="cell"><img src="img/w5-800.webp" width="800" height="1200" loading="lazy" decoding="async" style="object-position:50% 24%" alt="Девушка в сером платье у торшера в интерьерной студии"><figcaption class="tag">Студия</figcaption></figure>
+        <figure class="cell"><img src="img/w4-800.webp" width="800" height="1176" loading="lazy" decoding="async" style="object-position:35% 45%" alt="Чёрно-белый кадр: девушка смеётся, лёжа на полу"><figcaption class="tag">Живая эмоция</figcaption></figure>
+        <figure class="cell"><img src="img/w7-800.webp" width="800" height="982" loading="lazy" decoding="async" style="object-position:50% 35%" alt="Чёрно-белый кадр на старой лестнице с коваными перилами"><figcaption class="tag">Необычный ракурс</figcaption></figure>
+        <figure class="cell"><img src="img/w3-800.webp" width="800" height="1000" loading="lazy" decoding="async" style="object-position:50% 50%" alt="Девушка в джинсах сидит на светлом полу студии"><figcaption class="tag">Светлая студия</figcaption></figure>
+        <aside class="cell want" aria-label="Записаться на съёмку">
+          <p class="eyebrow"><span class="dash" aria-hidden="true"></span>Понравился стиль?</p>
+          <h3>Хочу <em>так&nbsp;же</em></h3>
+          <button type="button" class="btn" data-book>Записаться</button>
+        </aside>
+        <figure class="cell"><img src="img/w8-800.webp" width="800" height="1000" loading="lazy" decoding="async" style="object-position:50% 30%" alt="Чёрно-белый кадр: девушка в чёрном костюме на стуле в светлой студии оглядывается через плечо"><figcaption class="tag">Минимализм</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- как проходит -->
+  <section class="sec" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <header class="head">
+        <h2 id="process-title" class="long">Фотосессия, где не нужно <em>ничего изображать</em></h2>
+        <div class="head__aside"><p class="lead">Три простых шага. Ничего сложного.</p></div>
+      </header>
+
+      <div class="process">
+        <ol class="steps">
+          <li class="step"><b>1</b><h3>Подготовка</h3><p>Пишешь мне, и мы обсуждаем идею и настроение. Придумывать заранее ничего не нужно.</p></li>
+          <li class="step"><b>2</b><h3>Съёмка</h3><p>Болтаем, смеёмся, двигаемся. В самом начале показываю первые кадры на экране камеры, и сразу видно, что получается красиво.</p></li>
+          <li class="step"><b>3</b><h3>Фото</h3><p>Отбираю лучшие кадры, делаю цветокоррекцию и ретушь, и ты получаешь готовые фото.</p></li>
+        </ol>
+
+        <figure class="stack">
+          <div class="stack__media">
+            <img class="stack__main" src="img/proc-700.webp" srcset="img/proc-700.webp 700w, img/proc-1200.webp 1200w" sizes="(min-width: 900px) 40vw, 86vw"
+                 width="1200" height="1800" loading="lazy" decoding="async" alt="Девушка в джинсах тянется вверх, на стене студии блики света">
+            <video class="stack__in stack__in--video" src="img/backstage.mp4" poster="img/backstage-poster.webp" width="548" height="940" muted loop playsinline preload="metadata" aria-label="Бэкстейдж со съёмки: девушка танцует и позирует в светлой студии"></video>
+          </div>
+          <figcaption><span>Так выглядит съёмка изнутри</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- почему я -->
+  <section class="sec" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <header class="head">
+        <h2 id="about-title" class="long">Почему со мной спокойно</h2>
+      </header>
+
+      <p class="reveal" data-reveal>Каждая съёмка подстроена под тебя: твой характер, твой стиль, твоё настроение.</p>
+
+      <div class="about">
+        <figure>
+          <img src="img/about-640.webp" srcset="img/about-640.webp 640w, img/about-1000.webp 1000w" sizes="(min-width: 900px) 24vw, 92vw"
+               width="1000" height="1500" loading="lazy" decoding="async" alt="Валерия Бортник в бежевом жакете">
+          <figcaption>Валерия Бортник, фотограф и контент-креатор</figcaption>
+        </figure>
+
+        <div class="perks">
+          <div class="perk">
+            <h3>Без неловкости</h3>
+            <p>Не оставляю тебя одну с камерой и не прошу «просто встать красиво». Через пару минут про объектив забываешь.</p>
+          </div>
+          <div class="perk">
+            <h3>Помогаю с образом и позами</h3>
+            <p>Подскажу, что надеть, где снимать и что делать с руками. Уметь позировать не нужно.</p>
+          </div>
+          <div class="perk">
+            <h3>Готовые фото за неделю</h3>
+            <p>Не придётся ждать две недели, как это часто бывает.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- цены -->
+  <section class="sec prices" id="prices" aria-labelledby="prices-title">
+    <div class="prices__rules" aria-hidden="true"><i></i></div>
+    <div class="wrap">
+      <header class="head">
+        <h2 id="prices-title">Сколько <em>стоит</em></h2>
+      </header>
+
+      <div class="offers">
+        <div class="offer">
+          <p class="offer__label">Индивидуальная фотосессия</p>
+          <p class="price">150<small>BYN</small></p>
+          <ul class="incl">
+            <li>1 час съёмки</li>
+            <li>Подбор локации и образа</li>
+            <li>50 фото в цветокоррекции</li>
+            <li>5 фото в ретуши</li>
+          </ul>
+        </div>
+        <div class="offer">
+          <p class="offer__label">С подружкой или парой</p>
+          <p class="price">220<small>BYN</small></p>
+          <ul class="incl">
+            <li>1 час съёмки на двоих</li>
+            <li>Общие кадры и отдельные портреты</li>
+            <li>Образы, которые сочетаются между собой</li>
+            <li>70 фото в цветокоррекции</li>
+            <li>6 фото в ретуши, по 3 на человека</li>
+            <li class="muted">Каждый следующий человек +70 BYN</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="prices__cta">
+        <button type="button" class="btn btn--light" data-book>Записаться</button>
+        <small>Студия оплачивается отдельно</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- отзывы -->
+  <section class="sec reviews-sec" id="reviews" aria-labelledby="reviews-title">
+    <div class="wrap">
+      <header class="head">
+        <h2 id="reviews-title" class="long">Легко, комфортно, <em>не&nbsp;страшно</em></h2>
+      </header>
+
+      <div class="reviews">
+        <figure class="stack stack--rev">
+          <div class="stack__media">
+            <img class="stack__main" src="img/rev-700.webp" srcset="img/rev-700.webp 700w, img/rev-1200.webp 1200w" sizes="(min-width: 900px) 40vw, 86vw"
+                 width="1200" height="1800" loading="lazy" decoding="async" alt="Девушка в солнечных бликах у светлой стены">
+            <img class="stack__in2" src="img/rev-in1-600.webp" width="600" height="750" loading="lazy" decoding="async" alt="Портрет девушки с сухими цветами">
+            <img class="stack__in" src="img/rev-in2-600.webp" width="600" height="900" loading="lazy" decoding="async" alt="Чёрно-белый портрет девушки с развевающимися волосами">
+          </div>
+        </figure>
+
+        <div class="chat">
+          <p class="chat__note eyebrow"><span class="dash" aria-hidden="true"></span>Из переписки после съёмок</p>
+          <div class="msg">
+            <img class="msg__ava" src="img/rev-in1-600.webp" width="600" height="750" loading="lazy" decoding="async" style="object-position:50% 22%" alt="">
+            <div class="msg__body"><p class="msg__bubble">Валерия, спасибо вам огромное за такие чудесные фотографии 🔥 Второй день налюбоваться не могу. Думала, не получится, так как никогда до этого на фотосессии не была, но с вами было очень комфортно. Вы очень милая девушка и классный фотограф. Спасибо за ваш труд и прекрасный результат, всё только благодаря вам 🥰</p><p class="msg__meta">После первой фотосессии</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- контакты -->
+  <section class="sec final" id="contacts" aria-labelledby="contacts-title">
+    <div class="wrap">
+      <div class="final__top">
+        <h2 id="contacts-title"><em>Напиши</em> мне</h2>
+        <figure class="final__me">
+          <img src="img/me-bw-800.webp" width="800" height="1205" loading="lazy" decoding="async" style="object-position:50% 30%" alt="Чёрно-белый портрет Валерии Бортник, взгляд в сторону">
+        </figure>
+        <p class="final__lead">Расскажи, какую съёмку хочешь, и мы придумаем её вместе.</p>
+        <div class="final__actions">
+          <button type="button" class="btn" data-book>Записаться</button>
+        </div>
+      </div>
+
+      <a class="giant" href="https://www.instagram.com/ph_bortnik/" target="_blank" rel="noopener"><span>@ph_bortnik</span></a>
+      <div class="foot eyebrow">
+        <span>Валерия Бортник · Фотограф в Минске</span>
+        <a href="#top">Наверх ↑</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- окно записи: открывается у любой кнопки «Записаться» -->
+<dialog class="book" id="book" aria-labelledby="book-title">
+  <div class="book__in">
+    <figure class="book__photo"><img src="img/book-red-800.webp" width="800" height="1200" loading="lazy" decoding="async" style="object-position:50% 38%" alt="Валерия Бортник в красном платье сидит на ступеньках"></figure>
+    <div class="book__body">
+      <div class="book__head"><img class="book__ava" src="img/ava-red-192.webp" width="192" height="192" loading="lazy" decoding="async" alt=""><p class="eyebrow"><span class="dash" aria-hidden="true"></span>Запись на фотосессию</p></div>
+      <h2 id="book-title">Где тебе удобнее <em>написать</em>?</h2>
+      <p class="book__lead">Не знаешь, с чего начать? Пришли пару кадров, которые тебе нравятся. По ним я пойму, что тебе близко, и предложу, как это снять.</p>
+      <ul class="book__list">
+        <li><a class="book__opt" href="https://t.me/ph_bortnik" target="_blank" rel="noopener"><b>Telegram</b><small>t.me/ph_bortnik</small><span class="book__arr" aria-hidden="true">↗</span></a></li>
+        <li><a class="book__opt" href="https://www.instagram.com/ph_bortnik/" target="_blank" rel="noopener"><b>Instagram</b><small>@ph_bortnik</small><span class="book__arr" aria-hidden="true">↗</span></a></li>
+        <li><a class="book__opt" href="tel:+375290123456"><b>Телефон</b><small>+375 29 012-34-56</small><span class="book__arr" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+    <button type="button" class="book__close" aria-label="Закрыть">×</button>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var bar=document.getElementById('bar'), cover=document.getElementById('cover');
+  var finalCta=document.querySelector('.final__actions');
+  var reveal=document.querySelector('[data-reveal]'), words=[];
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* окно записи с выбором Telegram / Instagram / телефон */
+  var dlg=document.getElementById('book'), root=document.documentElement;
+  function openBook(){
+    if(typeof dlg.showModal==='function'){ if(!dlg.open) dlg.showModal(); } else { dlg.setAttribute('open',''); }
+    root.classList.add('has-modal');
+  }
+  function closeBook(){
+    if(typeof dlg.close==='function'){ if(dlg.open) dlg.close(); } else { dlg.removeAttribute('open'); }
+    root.classList.remove('has-modal');
+  }
+  dlg.addEventListener('close',function(){ root.classList.remove('has-modal'); });
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) closeBook(); });
+  dlg.querySelector('.book__close').addEventListener('click',closeBook);
+  Array.prototype.forEach.call(dlg.querySelectorAll('a.book__opt'),function(a){ a.addEventListener('click',function(){ setTimeout(closeBook,150); }); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-book]'),function(btn){
+    btn.setAttribute('aria-haspopup','dialog');
+    btn.addEventListener('click',function(e){ e.preventDefault(); openBook(); });
+  });
+
+  /* слова абзаца оборачиваем в span, чтобы они по очереди темнели при прокрутке */
+  if(reveal){
+    (function wrap(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(n){
+        if(n.nodeType===3){
+          var frag=document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function(part){
+            if(!part) return;
+            if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(part));return;}
+            var s=document.createElement('span'); s.className='w'; s.textContent=part; frag.appendChild(s); words.push(s);
+          });
+          n.parentNode.replaceChild(frag,n);
+        } else if(n.nodeType===1){ wrap(n); }
+      });
+    })(reveal);
+  }
+
+  var ticking=false;
+  function update(){
+    ticking=false;
+    var vh=window.innerHeight;
+    if(bar&&cover){ bar.classList.toggle('is-solid', cover.getBoundingClientRect().bottom <= bar.offsetHeight + 1); }
+    if(bar&&finalCta){ var fr=finalCta.getBoundingClientRect(); bar.classList.toggle('cta-off', fr.top < vh && fr.bottom > bar.offsetHeight); }
+    if(words.length){
+      var p=1;
+      if(!still){
+        var r=reveal.getBoundingClientRect();
+        p=(vh*0.88 - r.top)/(r.height + vh*0.38);
+        p=Math.max(0,Math.min(1,p));
+      }
+      var n=Math.round(p*words.length);
+      for(var i=0;i<words.length;i++){ words[i].classList.toggle('on', i<n); }
+    }
+  }
+  function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } }
+
+  /* большая надпись @ph_bortnik ровно на ширину колонки */
+  var giant=document.querySelector('.giant'), gspan=giant&&giant.querySelector('span');
+  function fit(){
+    if(!gspan) return;
+    giant.style.fontSize='';
+    var w=giant.clientWidth, s=gspan.offsetWidth;
+    if(w&&s){ giant.style.fontSize=(parseFloat(getComputedStyle(giant).fontSize)*w/s*0.995)+'px'; }
+  }
+  /* видео с бэкстейджа играет только на экране и без звука; при «меньше движения» стоит на кадре */
+  var bs=document.querySelector('.stack__in--video');
+  if(bs&&!still){
+    var play=function(){ var r=bs.play(); if(r&&r.catch) r.catch(function(){}); };
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) play(); else bs.pause(); }); },{threshold:.2}).observe(bs);
+    } else { play(); }
+  }
+
+  if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(fit); }
+  fit();
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',function(){ fit(); onScroll(); });
+  update();
+})();
+</script>
+</body>
+</html>
