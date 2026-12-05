@@ -9,7 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Prata&display=swap">
-<link rel="preload" as="image" href="assets/images/cover/hero-900.webp" imagesrcset="assets/images/cover/hero-900.webp 900w, assets/images/cover/hero-1600.webp 1600w" imagesizes="(min-width: 900px) 60vw, 100vw">
+<link rel="preload" as="image" media="(max-width: 899px)" href="assets/images/cover/valeria-900.webp" imagesrcset="assets/images/cover/valeria-900.webp 900w, assets/images/cover/valeria-1600.webp 1600w" imagesizes="100vw">
+<link rel="preload" as="image" media="(min-width: 900px)" href="assets/images/cover/valeria-chair-1000.webp" imagesrcset="assets/images/cover/valeria-chair-1000.webp 1000w, assets/images/cover/valeria-chair-1652.webp 1652w" imagesizes="45vw">
 <style>
 /* Журнальная полоса: 4 колонки с тонкими линиями на всю страницу (на телефоне 2).
    Обложка, коллаж 4 × 2, шаги, «почему я», цены на винной полосе, отзывы, контакты.
@@ -34,7 +35,7 @@
   --card:#FBF8F2;            /* пузыри сообщений */
   --veil:rgba(27,24,24,.62);  /* затемнение под окном записи */
   --draft:#FFF4C2; --draft-ink:#5A4300;
-  --cover-bg:linear-gradient(180deg,#C3C3C3 0%,#D2D2D2 12.5%,#D4D4D4 25%,#CCCCCC 37.5%,#BDBDBD 50%,#B6B6B6 62.5%,#A6A6A6 75%,#9F9F9F 87.5%,#9E9E9E 100%);
+  --cover-bg:linear-gradient(180deg,#AAAAAA 0%,#A9A9A9 6.25%,#A9A9A9 12.5%,#A9A9A9 18.75%,#A8A8A8 25%,#A8A8A8 31.25%,#A7A7A7 37.5%,#A6A6A6 43.75%,#A4A4A4 50%,#A6A6A6 56.25%,#BBBBBB 62.5%,#CDCDCD 68.75%,#D6D6D6 75%,#DADADA 81.25%,#DCDCDC 87.5%,#DDDDDD 93.75%,#E0E0E0 100%);
 
   --f-name:"Prata","Playfair Display",Georgia,serif;
   --f-display:"Playfair Display",Georgia,"Times New Roman",serif;
@@ -43,8 +44,9 @@
   --gl:max(16px,env(safe-area-inset-left,0px));
   --gr:max(16px,env(safe-area-inset-right,0px));
   --bar:60px;
-  --z:clamp(1px,calc(1px + (100vw - 1440px) * .000769),1.7px);
-  --maxw:calc(1230 * var(--z));
+  /* масштаб страницы: до 1216 px ширины 1px, шире всё растёт вместе с окном (как увеличение в браузере), не больше 1.5 */
+  --z:clamp(1px,calc(100vw / 1216),1.5px);
+  --maxw:calc(1118 * var(--z));
   --EX:.15;
   color-scheme:light;
 }
@@ -145,7 +147,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   padding-left:max(var(--gl),calc((100% - var(--maxw)) / 2));padding-right:max(var(--gr),calc((100% - var(--maxw)) / 2));
   padding-top:calc(var(--bar) + 10px);padding-bottom:18px;
   display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto auto;row-gap:14px}
-.cover__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 100%}
+.cover picture{display:contents}
+.cover picture source{display:none}
+/* фото на всю ширину; голова всегда ниже заголовка, без скачков при изменении окна */
+.cover{--tm:calc(var(--bar) + 95px + 2.04 * clamp(38px,10.4vw,64px));--hi:max(100%,188.3vw)}
+.cover__img{position:absolute;left:40%;top:max(calc(var(--tm) - .381 * var(--hi)),calc(100% - var(--hi)));width:auto;height:var(--hi);max-width:none;transform:translateX(-40%)}
 .cover::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(180deg,var(--paper-0) 45%,rgba(243,238,230,.05) 52%,rgba(243,238,230,.14) 59%,rgba(243,238,230,.28) 66%,rgba(243,238,230,.48) 73%,rgba(243,238,230,.68) 79%,rgba(243,238,230,.84) 85%,rgba(243,238,230,.95) 92%,var(--paper) 100%)}
 .cover__rules{position:absolute;inset:0;z-index:1;pointer-events:none;padding-left:var(--gl);padding-right:var(--gr)}
@@ -376,14 +382,17 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto auto 1fr auto auto;row-gap:0}
   .cover::after{display:none}
   /* фото ближе к тексту: свободное место делится между промежутком у текста (30%) и отступом справа (70%); на широком экране фото дополнительно сдвигается к тексту */
-  .cover{--sh:max(620px,100svh);--ch:max(var(--sh),min(calc(100svh + clamp(0px,(100vw - 1440px) * .27,150px)),calc(var(--maxw) * .62)));--wp:calc(var(--ch) * 1.4 * 2 / 3);--h1:clamp(52px,min(5.8vw,calc(var(--sh) * .105)),calc(104 * var(--z)));
+  .cover{--sh:max(calc(620 * var(--z)),100svh);--ch:max(var(--sh),min(calc(100svh + clamp(0px,(100vw - 1440px) * .27,150px)),calc(var(--maxw) * .62)));--wp:calc(var(--ch) * 1.4 * 2 / 3);--h1:clamp(52px,min(5.8vw,calc(var(--sh) * .105)),calc(104 * var(--z)));
     --te:calc(max(var(--gl),(100vw - var(--maxw)) / 2) + 5.15 * var(--h1));
     --m:max(0px,calc((100vw - var(--maxw)) / 2));
     --r:max(0px,min(calc(var(--m) + max(0px,calc((100vw - var(--m) - var(--te) - var(--wp)) * .7)) + clamp(0px,(100vw - 1440px) * var(--EX),200px)),calc(100vw - var(--te) - var(--wp) * .8)));
-    background:linear-gradient(180deg,#A9A9A9 0%,#B9B9B9 6.25%,#C6C6C6 12.5%,#CECECE 18.75%,#CECECE 25%,#CCCCCC 31.25%,#C6C6C6 37.5%,#C3C3C3 43.75%,#C1C1C1 50%,#BCBCBC 56.25%,#B5B5B5 62.5%,#B2B2B2 68.75%,#B4B4B4 75%,#B9B9B9 81.25%,#C0C0C0 87.5%,#CACACA 93.75%,#D5D5D5 100%) right top / calc(var(--r) * 2) 100% no-repeat,linear-gradient(180deg,#CECECE 0%,#D2D2D2 6.25%,#D4D4D4 12.5%,#D3D3D3 18.75%,#D0D0D0 25%,#CCCCCC 31.25%,#C5C5C5 37.5%,#BEBEBE 43.75%,#BABABA 50%,#B6B6B6 56.25%,#B1B1B1 62.5%,#AAAAAA 68.75%,#A6A6A6 75%,#A3A3A3 81.25%,#A1A1A1 87.5%,#A0A0A0 93.75%,#9E9E9E 100%)}
-  .cover__img{inset:auto var(--r) 0 auto;width:auto;height:140%;aspect-ratio:2/3;max-width:none;object-position:50% 100%;
-    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%),linear-gradient(270deg,transparent 0,#000 min(18%,var(--r)));-webkit-mask-composite:source-in;
-    mask-image:linear-gradient(90deg,transparent 0,#000 24%),linear-gradient(270deg,transparent 0,#000 min(18%,var(--r)));mask-composite:intersect}
+    /* фото Валерии с дорисованными кроссовком и стулом: фигура того же размера и на том же месте, что и в исходном кадре */
+    --hb:calc(var(--ch) * 1.015);--wv:calc(var(--hb) * .5678);--rv:max(0px,calc(var(--r) + var(--wp) * .43 - var(--wv) / 2));
+    --hn:calc(var(--wv) * 1.8818);--wn:calc(var(--wv) * 1.4048);--rn:max(0px,calc(var(--rv) - var(--wv) * .2007));
+    background:linear-gradient(180deg,#B8B8B8 0%,#B8B8B8 6.25%,#B7B7B7 12.5%,#B6B6B6 18.75%,#B7B7B7 25%,#BABABA 31.25%,#BFBFBF 37.5%,#C2C2C2 43.75%,#C2C2C2 50%,#C1C1C1 56.25%,#BFBFBF 62.5%,#BBBBBB 68.75%,#B5B5B5 75%,#BCBCBC 81.25%,#B6B6B6 87.5%,#BCBCBC 93.75%,#C2C2C2 100%) right top / max(0px,calc(var(--rn) + var(--wn) * .5)) 100% no-repeat,linear-gradient(180deg,#A1A1A1 0%,#A1A1A1 6.25%,#A3A3A3 12.5%,#A3A3A3 18.75%,#A4A4A4 25%,#A2A2A2 31.25%,#9F9F9F 37.5%,#9C9C9C 43.75%,#9A9A9A 50%,#989898 56.25%,#A5A5A5 62.5%,#C9C9C9 68.75%,#D7D7D7 75%,#DBDBDB 81.25%,#DDDDDD 87.5%,#DCDCDC 93.75%,#DBDBDB 100%)}
+  .cover__img{inset:auto var(--rn) 0 auto;transform:none;width:auto;height:var(--hn);aspect-ratio:1652/2213;max-width:none;object-fit:cover;object-position:50% 100%;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 11%),linear-gradient(270deg,transparent 0,#000 7%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 0,#000 11%),linear-gradient(270deg,transparent 0,#000 7%);mask-composite:intersect}
   .cv-meta{grid-column:1/-1;grid-row:1}
   .d-only{display:inline}
   .cv-name{grid-column:2/-1;grid-row:2;justify-self:end;text-align:right;font-size:min(7.2vw,calc(var(--sh) * .13),calc(130 * var(--z)));line-height:1.05;margin-top:calc(var(--sh) * .03)}
@@ -400,11 +409,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .cv-scroll{display:flex;grid-column:4;grid-row:5;justify-self:end;align-self:end;gap:10px;text-decoration:none}
   .cv-scroll:hover{color:var(--wine)}
 }
-/* широкий экран: шапка и обложка растут вместе со страницей, промежутки между логотипом, меню и кнопкой остаются примерно прежними */
-@media (min-width:1441px){
+/* шапка растёт вместе со страницей */
+@media (min-width:1100px){
   :root{--bar:calc(76 * var(--z))}
   .logo{font-size:calc(23 * var(--z))}
-  .nav{gap:min(calc(46px + (100vw - 1440px) * .1),110px);font-size:calc(11 * var(--z))}
+  .nav{gap:clamp(24px,3.2vw,calc(56 * var(--z)));font-size:calc(11 * var(--z))}
   .bar .btn{min-height:calc(44 * var(--z));padding:0 calc(24 * var(--z));font-size:calc(12 * var(--z))}
 }
 @media (prefers-reduced-motion:reduce){
@@ -435,9 +444,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <main id="top">
   <!-- обложка -->
   <section class="cover" id="cover" aria-label="Первый экран">
-    <img class="cover__img" src="assets/images/cover/hero-900.webp" srcset="assets/images/cover/hero-900.webp 900w, assets/images/cover/hero-1600.webp 1600w"
-         sizes="(min-width: 900px) 60vw, 100vw" width="1600" height="2400" fetchpriority="high"
-         alt="Чёрно-белый кадр: девушка сидит на полу студии, на стене блики света">
+    <picture>
+      <source media="(min-width: 900px)" srcset="assets/images/cover/valeria-chair-1000.webp 1000w, assets/images/cover/valeria-chair-1652.webp 1652w" sizes="45vw" width="1652" height="2213">
+      <img class="cover__img" src="assets/images/cover/valeria-900.webp" srcset="assets/images/cover/valeria-900.webp 900w, assets/images/cover/valeria-1600.webp 1600w"
+           sizes="100vw" width="1600" height="3012" fetchpriority="high"
+           alt="Валерия Бортник сидит на стуле в светлой студии, чёрно-белый кадр">
+    </picture>
     <div class="cover__rules" aria-hidden="true"><i></i></div>
 
     <p class="cv cv-meta eyebrow fade"><span>Фотограф · Минск</span><span>Портреты<span class="d-only"> · Лайфстайл</span></span></p>
