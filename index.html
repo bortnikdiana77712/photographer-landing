@@ -34,6 +34,7 @@
   --on-wine-2:rgba(243,238,230,.74);
   --card:#FBF8F2;            /* пузыри сообщений */
   --veil:rgba(27,24,24,.62);  /* затемнение под окном записи */
+  --scrim:rgba(27,24,24,.38); /* лёгкое затемнение страницы под меню на телефоне */
   --draft:#FFF4C2; --draft-ink:#5A4300;
   --cover-bg:linear-gradient(180deg,#AAAAAA 0%,#A9A9A9 6.25%,#A9A9A9 12.5%,#A9A9A9 18.75%,#A8A8A8 25%,#A8A8A8 31.25%,#A7A7A7 37.5%,#A6A6A6 43.75%,#A4A4A4 50%,#A6A6A6 56.25%,#BBBBBB 62.5%,#CDCDCD 68.75%,#D6D6D6 75%,#DADADA 81.25%,#DCDCDC 87.5%,#DDDDDD 93.75%,#E0E0E0 100%);
 
@@ -141,6 +142,46 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nav{display:none}
 .bar .btn{min-height:42px;padding:0 20px;justify-self:end;transition:background-color .2s,opacity .3s,visibility .3s}
 .bar.cta-off .btn{opacity:0;visibility:hidden}
+/* меню на телефоне и планшете: кнопка из трёх тонких линий, панель выезжает справа, слева видна страница */
+@media (max-width:899px){ .bar__in{grid-template-columns:1fr auto auto;gap:8px} }
+.menu-btn,.mnav__close{position:relative;width:44px;height:44px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.menu-btn{margin-right:-10px}
+.menu-btn span,.mnav__close span{position:absolute;left:11px;right:11px;top:50%;height:1.5px;margin-top:-.75px;background:currentColor}
+.menu-btn span:first-child{transform:translateY(-6px)}
+.menu-btn span:last-child{transform:translateY(6px)}
+.mnav__close span:first-child{transform:rotate(45deg)}
+.mnav__close span:last-child{transform:rotate(-45deg)}
+html.has-menu{overflow:hidden}
+.mnav{position:fixed;inset:0;z-index:25;overflow:hidden;background:var(--scrim);
+  visibility:hidden;opacity:0;transition:opacity .3s ease,visibility 0s linear .35s}
+.mnav.is-open{visibility:visible;opacity:1;transition:opacity .3s ease}
+.mnav__panel{position:absolute;top:0;right:0;bottom:0;width:min(calc(100% - 64px),420px);display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;background:var(--paper);
+  padding:env(safe-area-inset-top,0px) max(var(--gr),calc(16px + env(safe-area-inset-right,0px))) calc(24px + env(safe-area-inset-bottom,0px)) 24px;
+  transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.mnav.is-open .mnav__panel{transform:none}
+.mnav__head{flex:none;height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mnav__head .eyebrow{margin:0}
+.mnav__close{margin-right:-10px}
+.mnav__list{list-style:none;margin:0;padding:0;border-top:1px solid var(--haze)}
+.mnav__list li{transform:translateX(14px);opacity:0;transition:transform .35s ease,opacity .35s ease}
+.mnav.is-open .mnav__list li{transform:none;opacity:1}
+.mnav.is-open .mnav__list li:nth-child(1){transition-delay:.08s}
+.mnav.is-open .mnav__list li:nth-child(2){transition-delay:.11s}
+.mnav.is-open .mnav__list li:nth-child(3){transition-delay:.14s}
+.mnav.is-open .mnav__list li:nth-child(4){transition-delay:.17s}
+.mnav.is-open .mnav__list li:nth-child(5){transition-delay:.2s}
+.mnav.is-open .mnav__list li:nth-child(6){transition-delay:.23s}
+.mnav__list a{display:block;padding:13px 0 12px;border-bottom:1px solid var(--haze);font:400 clamp(21px,5.8vw,26px)/1.2 var(--f-display);color:var(--ink);text-decoration:none}
+.mnav__list a:active,.mnav__list a:hover{color:var(--wine)}
+.mnav__foot{margin-top:auto;padding-top:32px;display:grid;gap:18px}
+.mnav__foot .btn{width:100%}
+@media (max-width:379px){
+  .logo{font-size:17px}
+  .bar .btn{padding:0 14px;font-size:11px;letter-spacing:.12em}
+}
+@media (max-width:339px){ .bar .btn{display:none} }
+@media (min-width:900px){ .menu-btn,.mnav{display:none} }
+@media (prefers-reduced-motion:reduce){ .mnav,.mnav__panel,.mnav__list li{transition:none} }
 
 /* ---------- обложка ---------- */
 .cover{position:relative;z-index:1;min-height:100vh;min-height:100svh;overflow:hidden;background:var(--cover-bg);
@@ -438,8 +479,31 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <a href="#contacts">Контакты</a>
     </nav>
     <button type="button" class="btn" data-book>Записаться</button>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mnav" aria-label="Открыть меню"><span></span><span></span><span></span></button>
   </div>
 </header>
+
+<div class="mnav" id="mnav" inert>
+  <div class="mnav__panel" role="dialog" aria-modal="true" aria-label="Меню">
+    <div class="mnav__head">
+      <p class="eyebrow">Фотограф · Минск</p>
+      <button type="button" class="mnav__close" aria-label="Закрыть меню"><span></span><span></span></button>
+    </div>
+    <nav aria-label="Разделы">
+      <ul class="mnav__list">
+        <li><a href="#works">Работы</a></li>
+        <li><a href="#process">Съёмка</a></li>
+        <li><a href="#about">Почему я</a></li>
+        <li><a href="#prices">Цены</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+    <div class="mnav__foot">
+      <button type="button" class="btn" data-book>Записаться</button>
+    </div>
+  </div>
+</div>
 
 <main id="top">
   <!-- обложка -->
@@ -673,6 +737,27 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   var finalCta=document.querySelector('.final__actions');
   var reveal=document.querySelector('[data-reveal]'), words=[];
   var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* меню на телефоне: панель справа */
+  var mbtn=document.querySelector('.menu-btn'), mnav=document.getElementById('mnav');
+  var mclose=mnav?mnav.querySelector('.mnav__close'):null;
+  function setMenu(open,back){
+    if(!mbtn||!mnav) return;
+    mbtn.setAttribute('aria-expanded',open?'true':'false');
+    mnav.classList.toggle('is-open',open);
+    if(open){ mnav.removeAttribute('inert'); } else { mnav.setAttribute('inert',''); }
+    document.documentElement.classList.toggle('has-menu',open);
+    if(open&&mclose){ mclose.focus({preventScroll:true}); }
+    if(!open&&back){ mbtn.focus({preventScroll:true}); }
+  }
+  if(mbtn&&mnav){
+    mbtn.addEventListener('click',function(){ setMenu(true); });
+    if(mclose) mclose.addEventListener('click',function(){ setMenu(false,true); });
+    mnav.addEventListener('click',function(e){ if(e.target===mnav) setMenu(false,true); });
+    Array.prototype.forEach.call(mnav.querySelectorAll('.mnav__list a, [data-book]'),function(a){ a.addEventListener('click',function(){ setMenu(false); }); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&mnav.classList.contains('is-open')){ setMenu(false,true); } });
+    window.matchMedia('(min-width: 900px)').addEventListener('change',function(m){ if(m.matches) setMenu(false); });
+  }
 
   /* окно записи с выбором Telegram / Instagram / телефон */
   var dlg=document.getElementById('book'), root=document.documentElement;
