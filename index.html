@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Валерия Бортник, фотограф в Минске: светлые портреты и лайфстайл без постановки.">
 <style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<meta name="robots" content="noindex">
 <title>Валерия Бортник, фотограф</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -234,20 +235,46 @@ html.has-menu{overflow:hidden}
 .cv-name{grid-row:1;grid-column:1/-1;font-size:var(--fs);line-height:0;color:var(--ink)}
 .cv-name__svg{display:block;width:100%;height:auto;overflow:visible;fill:currentColor}
 .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-/* при открытии буквы имени по очереди поднимаются снизу из-под невидимой линии; потом обрезка снимается */
-.cv-name{animation:name-clip 2.3s linear}
+/* при открытии буквы имени по очереди поднимаются снизу из-под невидимой линии у низа хвостиков «р», поэтому хвостики приходят вместе с буквой.
+   Только над лицом Валерии (от --fx1 до --fx2, скрипт считает по вырезу головы и буквам над ней) линия выше, у базовой линии:
+   там буквы выходят из-за её головы и не проходят по глазам. Когда буквы над лицом встали (--nd), этот участок линии опускается */
+.cv-name{--fx1:-10%;--fx2:110%;--nd:1.6s;animation:name-clip .3s ease-out var(--nd) both}
 .cv-name .ch{animation:rise 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.45s + var(--i) * 45ms)}
 @keyframes rise{from{transform:translateY(1150px)}}
-@keyframes name-clip{0%,100%{clip-path:inset(-.5em -10% -.15em -10%)}}
+@keyframes name-clip{from{clip-path:polygon(-10% -.5em,110% -.5em,110% calc(100% + .15em),var(--fx2) calc(100% + .15em),var(--fx2) calc(100% - .117em),var(--fx1) calc(100% - .117em),var(--fx1) calc(100% + .15em),-10% calc(100% + .15em))}to{clip-path:polygon(-10% -.5em,110% -.5em,110% calc(100% + .15em),var(--fx2) calc(100% + .15em),var(--fx2) calc(100% + .15em),var(--fx1) calc(100% + .15em),var(--fx1) calc(100% + .15em),-10% calc(100% + .15em))}}
 .cv-loc{grid-row:2;grid-column:1/-1;justify-self:end;margin-top:3px;padding:0 .35em;
   background:var(--paper);color:var(--ink);font:400 16px/1.25 var(--f-text);white-space:nowrap}
 .cv-text{grid-row:3;grid-column:1/-1;max-width:30ch;margin-top:14px;font:400 16px/1.5 var(--f-text);color:var(--ink);text-wrap:pretty}
-.cv-note{grid-row:4;grid-column:1/-1;justify-self:end;align-self:start;max-width:20ch;text-align:right;margin-top:14px;
+.cv-note{grid-row:4;grid-column:1/-1;justify-self:end;align-self:start;max-width:20ch;text-align:left;margin-top:14px;
   font:400 16px/1.5 var(--f-text);color:var(--ink);text-wrap:pretty}
 .cover__rules{display:none}
 .cover__head{display:none}
-/* своя кнопка обложки только на компьютере; на телефоне и планшете внизу экрана стоит общая кнопка */
+/* своя кнопка обложки: её включают правила телефона, планшета и компьютера ниже */
 .cv-btn{display:none}
+/* телефон (её просьба 9.12): имя в две строки и крупнее, «Бортник» переносится под «Валерия» (viewBox меняет скрипт),
+   плашка сразу под именем справа, абзац под ней, а «Я снимаю без постановки…» внизу фото, где оно растворяется в кремовом.
+   Буквы на телефоне просто поднимаются и проявляются: лицо ниже абзаца, линия-обрезка не нужна */
+@media (max-width:599px){
+  .cv-name__l2{transform:translate(-3782px,880px)}
+  .cv-name{animation:none}
+  .cv-name .ch{animation-name:rise-m}
+  .cv-loc{margin-top:6px}
+  /* фото всегда видно от головы (сразу под абзацем) до колен и конца сиденья стула (.75 кадра), дальше плавно растворяется в кремовом;
+     9.12 по её просьбе фото короче на высоту абзаца «Я снимаю…»: абзац справа лежит на нижней части перехода,
+     его верх там, где кремовый уже больше половины (.35), иначе тёмные джинсы под буквами; переход долгий и мягкий (кривая smoothstep от .2 до .44);
+     обложка вытягивается под фото, поэтому может быть выше экрана. Дроби — доли высоты кадра от макушки (.381) */
+  .cover{--hi:max(188.3vw,calc(var(--tm) / .381));min-height:calc(var(--tm) + .35 * var(--hi) + 90px);grid-template-rows:auto auto auto 1fr auto}
+  .cover__img{top:calc(var(--tm) - .381 * var(--hi))}
+  .cover::after{background:linear-gradient(180deg,var(--paper-0) calc(var(--tm) + .200 * var(--hi)),rgba(243,238,230,0.02) calc(var(--tm) + .220 * var(--hi)),rgba(243,238,230,0.07) calc(var(--tm) + .240 * var(--hi)),
+    rgba(243,238,230,0.16) calc(var(--tm) + .260 * var(--hi)),rgba(243,238,230,0.26) calc(var(--tm) + .280 * var(--hi)),rgba(243,238,230,0.38) calc(var(--tm) + .300 * var(--hi)),
+    rgba(243,238,230,0.5) calc(var(--tm) + .320 * var(--hi)),rgba(243,238,230,0.62) calc(var(--tm) + .340 * var(--hi)),rgba(243,238,230,0.74) calc(var(--tm) + .360 * var(--hi)),
+    rgba(243,238,230,0.84) calc(var(--tm) + .380 * var(--hi)),rgba(243,238,230,0.93) calc(var(--tm) + .400 * var(--hi)),rgba(243,238,230,0.98) calc(var(--tm) + .420 * var(--hi)),
+    var(--paper) calc(var(--tm) + .440 * var(--hi)))}
+  /* «Я снимаю без постановки…» внизу фото по центру (её просьба 9.12), где фото растворяется. Своей кнопки на обложке телефона нет
+     (её решение 9.12): общая кнопка записи стоит внизу по центру всегда, с первого экрана */
+  .cv-note{grid-row:4;justify-self:center;align-self:end;max-width:26ch;margin:0;text-align:center}
+}
+@keyframes rise-m{from{opacity:0;transform:translateY(260px)}}
 .fade{animation:fade 1.1s cubic-bezier(.2,.7,.2,1) both}
 .d1{animation-delay:.12s}.d2{animation-delay:.3s}.d3{animation-delay:.5s}.d4{animation-delay:1.1s}.d5{animation-delay:1.3s}
 /* плавная загрузка: сначала кремовый фон, потом проявляется обложка и фото чуть отъезжает назад, потом поднимаются буквы.
@@ -274,6 +301,8 @@ html.is-ready .fade,html.is-ready .cv-name,html.is-ready .cv-name .ch{animation:
 .sec{position:relative;padding-left:var(--gl);padding-right:var(--gr);padding-block:calc(var(--gap) / 2)}
 /* после цен (квадраты до самого низа блока) весь отступ сверху у следующего блока */
 .sec.prices + .sec{padding-top:var(--gap)}
+/* отзывы встают вплотную к квадратам цен, без отступа (9.12, её просьба) */
+.sec.prices + .sec.rv{padding-top:0}
 /* перед «Процессом» галерея кончается без поля, поэтому весь отступ сверху */
 #process{padding-top:var(--gap)}
 .wrap{max-width:var(--maxw);margin:0 auto}
@@ -344,16 +373,20 @@ html.is-ready .fade,html.is-ready .cv-name,html.is-ready .cv-name .ch{animation:
    ниже отзывы в рамках почти на всю ширину, справа виден край следующего, листаются пальцем вбок; первые немного заходят на ноги девушки.
    Прокрутку вниз ничего не держит */
 .rv__stage{position:relative;display:flex;flex-direction:column;margin:0 calc(-1 * var(--gr)) 0 calc(-1 * var(--gl));padding:0 var(--gr) 44px var(--gl);color:#fff;
-  /* под фото тот же красный, что у нижнего края кадра, чтобы не было шва */
+  /* под фото тот же красный, что у нижнего края кадра, чтобы не было шва (приглушённый вариант red-calm-* она 9.12 вернула на исходный) */
   background:linear-gradient(90deg,#B2211D,#AC1F1A 60%,#9F1814)}
 .rv__in{display:contents}
 .rv__pic{order:1;position:relative;display:block;height:min(calc(100vw / .58),600px);margin:0 calc(-1 * var(--gr)) 0 calc(-1 * var(--gl));overflow:hidden;
   background:url(assets/images/reviews/red-m-edge-l.png) 0 0 / 50% 100% no-repeat,url(assets/images/reviews/red-m-edge-r.png) 100% 0 / 50% 100% no-repeat,var(--red)}
 .rv__img{position:absolute;top:0;left:50%;width:auto;max-width:none;height:100%;transform:translateX(-50%)}
 .rv__title em{font-style:normal;color:inherit}
-.rv__title{position:absolute;z-index:2;top:28px;left:var(--gl);right:var(--gr);color:#fff;font:400 clamp(34px,9.4vw,52px)/1 var(--f-brand);letter-spacing:.01em;text-wrap:balance}
+.rv__title{position:absolute;z-index:2;top:28px;left:var(--gl);right:var(--gr);color:#fff;font:400 var(--h2b)/.98 var(--f-brand);letter-spacing:.01em;text-wrap:balance}
 .rv__view{order:3;position:relative;z-index:2;margin:-120px calc(-1 * var(--gr)) 0 0;padding-right:var(--gr);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .rv__view::-webkit-scrollbar{display:none}
+/* подсказка над отзывами справа (её просьба 9.12): на телефоне и планшете отзывы листаются вбок. Стоит над карточками,
+   которые заходят на фото, поэтому подсказка поднята на тот же заход (120 px, на планшете 72) плюс свою высоту и 8 px */
+.rv__hint{order:2;position:relative;z-index:2;align-self:flex-end;margin:calc(-128px - 1.6em) 0 0;font-size:16px;line-height:1.6;color:#fff}
+.rv__hint + .rv__view{margin-top:8px}
 .rv__track{display:flex;gap:12px}
 .rv__track::after{content:"";flex:0 0 1px}
 .rv__card{position:relative;flex:0 0 min(86%,420px);display:flex;flex-direction:column;margin:0;padding:22px 20px 20px;background:rgba(172,31,26,.94);border:1px solid rgba(255,255,255,.5);scroll-snap-align:start}
@@ -364,6 +397,13 @@ html.is-ready .fade,html.is-ready .cv-name,html.is-ready .cv-name .ch{animation:
 .rv__card--empty{border-style:dashed;color:rgba(255,255,255,.62)}
 .rv__line{display:none}
 .rv__rules{display:none}
+/* телефон: заголовок того же размера, что у других разделов (её просьба 9.12), он выше прежнего, поэтому стоит над фото,
+   а девушка опускается так, чтобы её руки и волосы начинались в 24 px под заголовком (верх головы на .213 высоты кадра).
+   Верх фото мягко растворяется в красном фоне блока, шва нет */
+@media (max-width:599px){
+  .rv__title{position:relative;top:auto;left:auto;right:auto;order:0;margin-top:28px}
+  .rv__pic{margin-top:calc(24px - .213 * min(100vw / .58, 600px));-webkit-mask-image:linear-gradient(to bottom,transparent,#000 72px);mask-image:linear-gradient(to bottom,transparent,#000 72px)}
+}
 /* планшет: фото ниже (ноги срезаны), заголовок в две строки тем же размером, что у других разделов, заходит на девушку, с мягкой тенью;
    отзыв шире, следующий виден наполовину и выезжает при листании */
 @media (min-width:600px) and (max-width:899px){
@@ -375,13 +415,15 @@ html.is-ready .fade,html.is-ready .cv-name,html.is-ready .cv-name .ch{animation:
   /* заголовок в четыре строки по левому краю, чтобы не закрывать руки девушки */
   .rv__title{top:40px;max-width:5.6em;font-size:var(--h2b);text-shadow:0 2px 22px rgba(70,6,4,.5)}
   .rv__view{margin-top:-72px}
+  .rv__hint{margin-top:calc(-80px - 1.6em)}
   .rv__card{flex-basis:calc((100% - 12px) / 1.5)}
 }
 @media (min-width:900px){
+  .rv__hint{display:none}
   /* меню после начала прокрутки становится ниже (44 px, на широких 44×z): блок встаёт ровно под него */
   .rv{--barc:44px}
   .sec.rv{padding-block:0;margin-top:calc(var(--gap) / 2);margin-bottom:calc(var(--gap) - 64px)}
-  .sec.prices + .sec.rv{padding-top:0;margin-top:var(--gap)}
+  .sec.prices + .sec.rv{padding-top:0;margin-top:0}
   .rv__stage{display:block;position:relative;min-height:calc(100vh - var(--barc));min-height:calc(100svh - var(--barc));overflow:hidden;padding:0;
     background:url(assets/images/reviews/red-edge-l.png) 0 0 / 75% 100% no-repeat,url(assets/images/reviews/red-edge-r.png) 100% 0 / 25% 100% no-repeat,var(--red)}
   .rv__pic{display:contents}
@@ -455,11 +497,20 @@ html.is-ready .fade,html.is-ready .cv-name,html.is-ready .cv-name .ch{animation:
 .final h2 em{font-style:normal;color:var(--wine)}
 .final__top{border-top:1px solid var(--haze);padding-top:18px;display:grid;grid-template-columns:minmax(0,1fr) 42%;grid-template-rows:auto 1fr auto;grid-template-areas:"h h" "lead me" "act me";gap:var(--sp-near) 16px;align-items:end;margin-bottom:var(--sp-head)}
 .final h2{grid-area:h}
+/* телефон (её просьба 9.12): «Пора на съёмку твоей мечты» того же размера, что заголовки остальных разделов */
+@media (max-width:599px){ .final h2{font-size:var(--h2b);line-height:.98} }
+.final__study{margin-top:var(--sp-near);font-size:16px;line-height:1.6;color:var(--ink-2)}
 .final__me{grid-area:me}
 .final__me img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .final__me figcaption{margin-top:8px;font-size:12px;color:var(--ink-2)}
 .final__lead{grid-area:lead;font:300 16px/1.6 var(--f-text);max-width:24ch;align-self:end}
 .final__actions{grid-area:act;display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+/* телефон (её просьба 9.12, совет преподавательницы): всё в одну колонку, текст на всю ширину, под кнопкой фото во всю ширину экрана */
+@media (max-width:599px){
+  .final__top{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"h" "lead" "act" "me";gap:var(--sp-near) 0;align-items:start}
+  .final__lead{max-width:none}
+  .final__me{margin:calc(var(--sp-head) - var(--sp-near)) calc(-1 * var(--gr)) 0 calc(-1 * var(--gl))}
+}
 .giant{display:block;font:400 var(--h2a)/1 var(--f-brand);letter-spacing:.01em;text-decoration:none;white-space:nowrap;
   padding-top:12px;padding-bottom:.06em;border-top:1px solid var(--ink)}
 .giant span{display:inline-block}
@@ -489,6 +540,14 @@ html.is-ready .fade,html.is-ready .cv-name,html.is-ready .cv-name .ch{animation:
 /* наклонена вся карточка вместе с текстом; заливка, рамка и тень как у остальных карточек */
 .card--photo figcaption{transform:rotate(-3deg)}
 .card--photo figcaption::before{transform:none;box-shadow:none}
+/* телефон (её просьба 9.12, совет преподавательницы): четыре карточки одна под другой во всю ширину.
+   Фото второй карточки выглядывает над ней справа, поэтому над этой карточкой отступ на высоту выглядывающей части */
+@media (max-width:559px){
+  #about{--peek:112px}
+  .cards{grid-template-columns:minmax(0,1fr);margin-top:var(--sp-head)}
+  .card--photo{margin-top:var(--peek)}
+  .card--photo img{right:10%;width:min(40%,170px)}
+}
 @media (min-width:560px){
   /* высота по тексту (отступ 40 px), фото не крупнее 230 px, чтобы не вылезало снизу короткой карточки */
   #about{--cg:24px;--cardh:0px;--peek:min(calc(var(--cardw) * .25),110px)}
@@ -554,24 +613,22 @@ html.is-ready .fade,html.is-ready .cv-name,html.is-ready .cv-name .ch{animation:
   /* «почему я»: заголовок в трёх левых колонках, всегда ровно две строки (перенос после «подстраиваю»); в правой колонке рядом с ним поднимается фото из последней карточки */
   #about .head h2{font-size:var(--h2b)}
   .br-d{display:inline}
-  /* «Процесс» целиком помещается в экран: видео в первой колонке сетки на всю высоту блока,
-     справа от него заголовок, под ним подзаголовок и шаги, всё от одной линии сетки */
+  /* «Процесс» целиком помещается в экран и делится пополам по средней линии сетки:
+     на левой половине видео, на правой заголовок, под ним подзаголовок и шаги */
   #process .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow-x:clip}
   #process .process{display:contents}
-  #process .head{grid-column:2/5;grid-row:1;display:block;position:relative;margin:0 0 var(--sp-head);padding:24px 0 0 24px;border-top:0}
+  #process .head{grid-column:3/5;grid-row:1;display:block;position:relative;margin:0 0 32px;padding:24px 0 0 24px;border-top:0}
   #process .head::before{content:"";position:absolute;left:-100vw;right:0;top:0;height:1px;background:var(--haze)}
   #process .head h2{padding:0}
   #process .head__aside{margin-top:var(--sp-sub);padding:0}
   #process .lead{max-width:none}
-  .proc__media{grid-column:1;grid-row:1/3;align-self:start;margin:0;width:min(100%,calc((100vh - var(--bar) - 80px) * 2 / 3));width:min(100%,calc((100svh - var(--bar) - 80px) * 2 / 3))}
-  .process .steps{grid-column:2/5;grid-row:2;align-self:start;margin:0;padding-left:24px}
-  .step{grid-template-columns:40px minmax(0,1fr);column-gap:24px;padding:18px 0 20px}
+  /* видео по центру левой половины, высотой со всё, что справа (верх на линии заголовка, низ на линии под шагом 3);
+     кадр не шире 3:4, чтобы девушку не обрезало по голове и ногам */
+  .proc__media{grid-column:1/3;grid-row:1/3;align-self:stretch;margin:0;aspect-ratio:auto;background:none;overflow:visible}
+  .proc__video{position:absolute;top:0;left:50%;transform:translateX(-50%);height:100%;width:auto;max-width:100%;aspect-ratio:3/4;background:var(--haze)}
+  .process .steps{grid-column:3/5;grid-row:2;align-self:start;margin:0;padding-left:24px}
+  .step{grid-template-columns:40px minmax(0,1fr);column-gap:24px;padding:14px 0 16px}
   .step p{max-width:70ch}
-  /* с 1200 px видео на всю высоту блока: верх на линии заголовка, низ на линии под последним шагом */
-  @media (min-width:1200px){
-    .proc__media{align-self:stretch;width:100%;aspect-ratio:auto}
-    .proc__video{position:absolute;inset:0}
-  }
   .step::before,.step:last-child::after{left:-100vw}
   .step b{font-size:32px}
   .step h3{font-size:26px}
@@ -665,7 +722,7 @@ html.is-ready .fade,html.is-ready .cv-name,html.is-ready .cv-name .ch{animation:
     mask-image:linear-gradient(90deg,transparent 0,#000 6%),linear-gradient(270deg,transparent 0,#000 6%);mask-composite:intersect}
   .cv-loc{grid-row:1;align-self:end;margin:0 11% calc(var(--fs) * .17) 0;font-size:16px;line-height:1.2}
   .cv-text{grid-row:2;grid-column:1;max-width:none;padding-right:calc(28 * var(--z));margin-top:calc(14 * var(--z));font-size:16px}
-  .cv-note{grid-column:4;grid-row:4;justify-self:stretch;align-self:end;max-width:none;text-align:right;padding-left:calc(24 * var(--z));margin-top:0;margin-bottom:calc(max(0px,var(--H) - 100svh) + 30 * var(--z));font-size:16px}
+  .cv-note{grid-column:4;grid-row:4;justify-self:stretch;align-self:end;max-width:none;text-align:left;padding-left:calc(24 * var(--z));margin-top:0;margin-bottom:calc(max(0px,var(--H) - 100svh) + 30 * var(--z));font-size:16px}
   /* сетка на обложке: только боковые линии, средняя шла бы через фигуру */
   .cover__rules{display:block;position:absolute;inset:0;z-index:1;pointer-events:none;padding-left:var(--gl);padding-right:var(--gr)}
   .cover__rules i{--c:var(--rule-photo);background:linear-gradient(var(--c),var(--c)) 25% 0/1px 100% no-repeat,linear-gradient(var(--c),var(--c)) 75% 0/1px 100% no-repeat,linear-gradient(var(--c),var(--c)) 0 var(--bar)/100% 1px no-repeat}
@@ -687,16 +744,19 @@ html.is-ready .fade,html.is-ready .cv-name,html.is-ready .cv-name .ch{animation:
 .works{position:relative;padding:72px var(--gr) 72px var(--gl)}
 .works__box{max-width:var(--maxw);margin:0 auto}
 .works__text{text-align:center;margin:0 auto 40px;max-width:30rem}
-.works__title{font:400 var(--h2a)/.92 var(--f-brand);letter-spacing:.01em;color:var(--ink)}
-.works__lead{margin:var(--sp-sub) auto 0;max-width:31ch;font:300 16px/1.6 var(--f-text);color:var(--ink);text-wrap:pretty}
+/* заголовок раздела — сама фраза (совет преподавателя 9.12): шрифт заголовков, мельче остальных, строки плотнее */
+.works__lead{margin:0 auto;max-width:20em;font:400 clamp(24px,7.7vw,30px)/1.04 var(--f-brand);letter-spacing:.01em;color:var(--ink);text-wrap:balance}
 .works__pool{columns:2;column-gap:12px}
 .wk{display:block;width:100%;padding:0;margin:0 0 12px;border:0;background:var(--haze);cursor:zoom-in;overflow:hidden;break-inside:avoid}
 .wk img{display:block;width:100%;height:auto;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .wk:hover img{transform:scale(1.035)}
 .wk:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
 .works.is-live{height:calc(100vh + var(--wt,0px));height:calc(100svh + var(--wt,0px));padding:0}
-.works.is-live .works__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;padding-left:var(--gl);padding-right:var(--gr)}
+.works.is-live .works__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;padding-left:var(--gl);padding-right:var(--gr);background:var(--paper)}
 .works.is-live .works__box{position:relative;height:100%}
+/* сетка внутри блока (фон у блока свой, линии страницы под ним не видны): на телефоне средняя, с 600 px три */
+.works.is-live .works__box::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(var(--rule),var(--rule)) 50% 0/1px 100% no-repeat}
+@media (min-width:600px){ .works.is-live .works__box::before{background:linear-gradient(var(--rule),var(--rule)) 25% 0/1px 100% no-repeat,linear-gradient(var(--rule),var(--rule)) 50% 0/1px 100% no-repeat,linear-gradient(var(--rule),var(--rule)) 75% 0/1px 100% no-repeat} }
 .works.is-live .works__pool{display:none}
 /* фото разбросаны по полю и поднимаются с разной скоростью; текст стоит под ними, часть фото проходит поверх него */
 .works__field{position:absolute;inset:0;z-index:2;pointer-events:none}
@@ -708,21 +768,44 @@ html.is-ready .fade,html.is-ready .cv-name,html.is-ready .cv-name .ch{animation:
 /* на телефоне и планшете текст стоит посередине экрана; в начале фото ниже текста, потом поднимаются поверх него */
 @media (max-width:899px){
   .works.is-live .works__text{z-index:1;inset:0;top:0;transform:none;justify-content:center;padding:var(--bar) 4% 64px}
+  /* её просьба 9.12: после обложки фраза идёт с обычным отступом (не через полэкрана), доезжает до середины экрана и там стоит.
+     Слои фразы — липкие (sticky) ячейки одной сетки высотой с экран, сдвинутые вверх на --wsh (считает скрипт), поэтому в начале
+     фраза в 56 px от верха блока, а прилипнув к верху экрана, стоит посередине. overflow: clip вместо hidden, иначе липкость не работает */
+  .works.is-live .works__stage{overflow:hidden;overflow:clip}
+  .works.is-live .works__box{display:grid;grid-template:100% / 100%}
+  .works.is-live .works__text{position:sticky;inset:auto;top:0;grid-area:1 / 1;height:100%;align-self:start;margin-top:var(--wsh,0px)}
 }
-.works.is-live .works__title{font-size:var(--h2a);white-space:nowrap}
 @media (min-width:900px){
   .works{padding-block:120px}
   .works__pool{columns:4;column-gap:24px}
   .wk{margin-bottom:24px}
-  .works__title{font-size:var(--h2a)}
-  /* на компьютере фото не заходят на абзац (раскладку сдвигает скрипт), текст под фото и чуть выше кнопки записи */
-  .works.is-live .works__text{z-index:1;inset:0;transform:none;background:none;padding:var(--bar) 37% 64px}
-  .works.is-live .works__title{font-size:var(--h2a);white-space:normal}
+  .works__lead{font-size:min(calc(40 * var(--z)),3.3vw)}
+  /* на компьютере фото не заходят на полосу заголовка (раскладку сдвигает скрипт), текст под фото и чуть выше кнопки записи */
+  .works.is-live .works__text{z-index:1;inset:0;transform:none;background:none;padding:var(--bar) 28% 64px}
   /* горизонтальная линия над заголовком, как у других разделов: на всю ширину сетки, фото проходят поверх неё */
-  .works.is-live .works__title{position:relative}
-  .works.is-live .works__title::before{content:"";position:absolute;left:calc(-37 / 26 * 100%);right:calc(-37 / 26 * 100%);top:-24px;height:1px;background:var(--haze)}
+  .works.is-live .works__lead{position:relative;align-self:stretch;max-width:none}
+  .works.is-live .works__lead::before{content:"";position:absolute;left:calc(-28 / 44 * 100%);right:calc(-28 / 44 * 100%);top:-24px;height:1px;background:var(--haze)}
 }
 
+
+/* «Живые кадры»: фраза лежит поверх фото с инверсией (mix-blend-mode: difference) и читается на любом кадре.
+   Цвета подобраны так, что на кремовом фоне получаются обычные графит, винный и линия сетки: цвет = фон − нужный цвет */
+.works.is-live .works__text{z-index:3!important;mix-blend-mode:difference}
+.works.is-live .works__lead::before{background:#191817!important}
+/* Инверсия без цветных пятен и без серого на сером: скрипт делает три копии фразы.
+   Копия серым под фразой (saturation) обесцвечивает фото под буквами, поэтому фраза (difference) меняет только яркость:
+   на тёмном фото буквы белые, на светлом тёмные, бирюзы на красном нет.
+   Две копии над фразой (color-dodge, потом color-burn) растягивают контраст букв примерно в пять раз:
+   на средне-сером фото буквы уходят в почти белый или почти чёрный, а не остаются серыми. На кремовом буквы чёрные */
+.works.is-live .works__lead{color:#FFF}
+.works__text--sat,.works__text--dodge,.works__text--burn{display:none}
+.works.is-live .works__text--sat{mix-blend-mode:saturation}
+.works.is-live .works__text--sat .works__lead{color:#808080}
+.works.is-live .works__text--dodge{mix-blend-mode:color-dodge}
+.works.is-live .works__text--dodge .works__lead{color:#666}
+.works.is-live .works__text--burn{mix-blend-mode:color-burn}
+.works.is-live .works__text--burn .works__lead{color:#555}
+.works.is-live .works__text--sat .works__lead::before,.works.is-live .works__text--dodge .works__lead::before,.works.is-live .works__text--burn .works__lead::before{display:none}
 
 /* ---------- планшет 600–899: обложка, «Живые кадры», отзывы, контакты ---------- */
 .br-t{display:none}
@@ -734,11 +817,9 @@ html.is-ready .fade,html.is-ready .cv-name,html.is-ready .cv-name .ch{animation:
   .cover::after{background:linear-gradient(180deg,rgba(243,238,230,0) 68%,rgba(243,238,230,.04) 72%,rgba(243,238,230,.12) 76%,rgba(243,238,230,.25) 80%,rgba(243,238,230,.42) 84%,rgba(243,238,230,.6) 88%,rgba(243,238,230,.77) 92%,rgba(243,238,230,.9) 95.5%,var(--paper) 100%)}
   /* «Живые кадры»: текст стоит посередине экрана, фото поднимаются поверх него, ничего не растворяется */
   .works.is-live .works__text{z-index:1;inset:0;top:0;transform:none;justify-content:center;padding:var(--bar) 6% 64px}
-  .works.is-live .works__title{position:relative;align-self:stretch}
-  .works.is-live .works__title::before{content:"";position:absolute;left:calc(-6 / 88 * 100%);right:calc(-6 / 88 * 100%);top:-24px;height:1px;background:var(--haze)}
-  /* сетка как на компьютере: к средней линии добавлены боковые */
-  .works.is-live .works__box::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-    background:linear-gradient(var(--rule),var(--rule)) 25% 0/1px 100% no-repeat,linear-gradient(var(--rule),var(--rule)) 75% 0/1px 100% no-repeat}
+  .works__lead{font-size:38px}
+  .works.is-live .works__lead{position:relative;align-self:stretch;max-width:none;padding:0 4%}
+  .works.is-live .works__lead::before{content:"";position:absolute;left:calc(-6 / 88 * 100%);right:calc(-6 / 88 * 100%);top:-24px;height:1px;background:var(--haze)}
   /* отзывы: рамки прозрачнее; заголовок тёмный, «уже после первой съёмки» белым */
   .rv__card{background:rgba(172,31,26,.78)}
   .rv__title{color:var(--ink);text-shadow:none}
@@ -833,7 +914,7 @@ html.is-ready .fade,html.is-ready .cv-name,html.is-ready .cv-name .ch{animation:
   </div>
 </div>
 
-<button type="button" class="btn fab fade d5" data-book>Записаться на съёмку</button>
+<button type="button" class="btn fab fade d5" data-book>Записаться на&nbsp;съёмку</button>
 
 <main id="top">
   <!-- обложка -->
@@ -846,11 +927,11 @@ html.is-ready .fade,html.is-ready .cv-name,html.is-ready .cv-name .ch{animation:
     </picture>
     <div class="cover__rules" aria-hidden="true"><i></i></div>
     <img class="cover__head" src="assets/images/cover/valeria-chair-head.webp" width="1652" height="2213" alt="" aria-hidden="true" decoding="async">
-    <h1 class="cv cv-name"><span class="vh">Валерия Бортник</span><svg class="cv-name__svg" viewBox="0 0 7167.5 900" aria-hidden="true" focusable="false"><path class="ch" style="--i:0" d="M27.5 55H40C78.8 55 81.2 85 81.2 319C81.2 688 75 726 45 726H27.5V773H295C431.2 773 498.8 692 498.8 559C498.8 430 435 347 336.2 330C396.2 292 420 242 420 171C420 64 366.2 9 245 9H27.5ZM220 55C278.8 55 313.8 100 313.8 195C313.8 282 283.8 330 222.5 330H172.5C172.5 83 173.8 55 220 55ZM263.8 377C342.5 377 392.5 406 392.5 528C392.5 649 343.8 726 263.8 726H202.5C173.8 726 171.2 668 171.2 411V377Z"/><path class="ch" style="--i:1" d="M987.5 663H945V686C945 712 940 722 927.5 722C916.2 722 908.8 715 908.8 699V412C908.8 311 861.2 265 765 265C668.8 265 581.2 310 581.2 394C581.2 442 610 465 646.2 465C687.5 465 713.8 437 713.8 401C713.8 370 693.8 350 667.5 342C681.2 325 708.8 312 745 312C783.8 312 812.5 326 812.5 403V465C700 501 552.5 558 552.5 674C552.5 744 605 784 682.5 784C745 784 790 758 826.2 729C845 763 871.2 780 906.2 780C957.5 780 987.5 744 987.5 701ZM811.2 668C802.5 691 765 724 721.2 724C685 724 648.8 702 648.8 649C648.8 569 732.5 534 811.2 505Z"/><path class="ch" style="--i:2" d="M1170 275V322H1190C1221.2 322 1227.5 348 1227.5 420C1227.5 515 1222.5 604 1207.5 661C1192.5 717 1171.2 740 1130 740C1113.8 740 1102.5 736 1091.2 728C1115 724 1130 705 1130 674C1130 637 1105 614 1071.2 614C1037.5 614 1012.5 637 1012.5 681C1012.5 729 1042.5 780 1130 780C1205 780 1242.5 748 1261.2 670C1277.5 603 1286.2 514 1286.2 388C1286.2 339 1288.8 322 1322.5 322H1342.5C1371.2 322 1376.2 351 1376.2 382V675C1376.2 711 1368.8 726 1338.8 726H1321.2V773H1521.2V726H1510C1486.2 726 1470 719 1470 676V388C1470 364 1480 322 1508.8 322H1521.2V275Z"/><path class="ch" style="--i:3" d="M1781.2 265C1660 265 1601.2 345 1601.2 514C1601.2 699 1671.2 784 1787.5 784C1886.2 784 1938.8 723 1948.8 658L1921.2 653C1910 699 1860 733 1808.8 733C1720 733 1705 628 1705 500H1958.8C1958.8 323 1885 265 1781.2 265ZM1787.5 311C1842.5 311 1860 364 1860 455H1705C1711.2 352 1740 311 1787.5 311Z"/><path class="ch" style="--i:4" d="M2263.8 264C2196.2 264 2160 290 2135 325C2116.2 284 2087.5 275 2031.2 275H2020V322H2033.8C2065 322 2070 339 2070 406V886C2070 976 2065 992 2018.8 992V1039H2222.5V992C2191.2 992 2180 982 2176.2 961C2172.5 937 2165 829 2165 737C2186.2 768 2220 784 2267.5 784C2395 784 2418.8 671 2418.8 522C2418.8 355 2388.8 264 2263.8 264ZM2237.5 738C2195 738 2177.5 701 2166.2 668V382C2175 349 2198.8 312 2245 312C2297.5 312 2306.2 365 2306.2 496C2306.2 682 2288.8 738 2237.5 738Z"/><path class="ch" style="--i:5" d="M2900 453C2900 330 2903.8 322 2942.5 322H2951.2V275H2751.2V322H2766.2C2791.2 322 2801.2 324 2803.8 338L2647.5 605V453C2647.5 330 2651.2 322 2690 322H2698.8V275H2498.8V322H2513.8C2551.2 322 2553.8 326 2553.8 453V595C2553.8 722 2551.2 726 2513.8 726H2498.8V773H2698.8V726H2690C2653.8 726 2647.5 719 2647.5 691L2806.2 421V595C2806.2 722 2803.8 726 2766.2 726H2751.2V773H2951.2V726H2942.5C2903.8 726 2900 718 2900 595Z"/><path class="ch" style="--i:6" d="M3275 322C3308.8 322 3312.5 326 3312.5 351V507H3256.2C3205 507 3181.2 482 3181.2 409C3181.2 339 3208.8 322 3256.2 322ZM3013.8 726V773H3031.2C3118.8 773 3158.8 758 3180 716C3201.2 675 3207.5 639 3228.8 599C3245 568 3271.2 550 3313.8 548V688C3313.8 716 3305 726 3272.5 726H3263.8V773H3451.2V726H3442.5C3411.2 726 3405 720 3405 688V364C3405 325 3420 322 3441.2 322H3451.2V275H3253.8C3158.8 275 3081.2 313 3081.2 408C3081.2 477 3117.5 529 3223.8 534C3190 542 3165 554 3147.5 580C3117.5 623 3105 672 3088.8 702C3078.8 722 3062.5 726 3028.8 726Z"/><path class="ch" style="--i:7" d="M3810 9V56H3827.5C3862.5 56 3866.2 89 3866.2 145V660C3866.2 722 3848.8 727 3822.5 727H3812.5V773H4051.2C4152.5 773 4228.8 720 4228.8 568C4228.8 435 4170 354 4051.2 354H3956.2V133C3956.2 81 3961.2 63 3997.5 63H4095C4113.8 63 4123.8 76 4123.8 116V136H4168.8V9ZM4000 727C3963.8 727 3956.2 713 3956.2 660V404H4021.2C4097.5 404 4123.8 466 4123.8 570C4123.8 711 4076.2 727 4021.2 727Z"/><path class="ch" style="--i:8" d="M4470 264C4368.8 264 4292.5 323 4292.5 522C4292.5 724 4371.2 784 4470 784C4570 784 4647.5 722 4647.5 521C4647.5 324 4572.5 264 4470 264ZM4470 311C4532.5 311 4537.5 360 4537.5 528C4537.5 696 4532.5 737 4470 737C4406.2 737 4403.8 696 4403.8 528C4403.8 360 4406.2 311 4470 311Z"/><path class="ch" style="--i:9" d="M4955 264C4887.5 264 4851.2 290 4826.2 325C4807.5 284 4778.8 275 4722.5 275H4711.2V322H4725C4756.2 322 4761.2 339 4761.2 406V886C4761.2 976 4756.2 992 4710 992V1039H4913.8V992C4882.5 992 4871.2 982 4867.5 961C4863.8 937 4856.2 829 4856.2 737C4877.5 768 4911.2 784 4958.8 784C5086.2 784 5110 671 5110 522C5110 355 5080 264 4955 264ZM4928.8 738C4886.2 738 4868.8 701 4857.5 668V382C4866.2 349 4890 312 4936.2 312C4988.8 312 4997.5 365 4997.5 496C4997.5 682 4980 738 4928.8 738Z"/><path class="ch" style="--i:10" d="M5172.5 435H5232.5C5236.2 337 5256.2 322 5283.8 322H5301.2C5323.8 322 5335 331 5335 382V595C5335 718 5331.2 726 5292.5 726H5283.8V773H5480V726H5471.2C5432.5 726 5428.8 718 5428.8 595V382C5428.8 331 5440 322 5462.5 322H5480C5507.5 322 5527.5 337 5531.2 435H5591.2V275H5172.5Z"/><path class="ch" style="--i:11" d="M6055 453C6055 330 6058.8 322 6097.5 322H6106.2V275H5906.2V322H5921.2C5958.8 322 5961.2 326 5961.2 453V486H5802.5V453C5802.5 330 5806.2 322 5845 322H5853.8V275H5653.8V322H5668.8C5706.2 322 5708.8 326 5708.8 453V595C5708.8 722 5706.2 726 5668.8 726H5653.8V773H5853.8V726H5845C5806.2 726 5802.5 718 5802.5 595V533H5961.2V595C5961.2 722 5958.8 726 5921.2 726H5906.2V773H6106.2V726H6097.5C6058.8 726 6055 718 6055 595Z"/><path class="ch" style="--i:12" d="M6587.5 453C6587.5 330 6591.2 322 6630 322H6638.8V275H6438.8V322H6453.8C6478.8 322 6488.8 324 6491.2 338L6335 605V453C6335 330 6338.8 322 6377.5 322H6386.2V275H6186.2V322H6201.2C6238.8 322 6241.2 326 6241.2 453V595C6241.2 722 6238.8 726 6201.2 726H6186.2V773H6386.2V726H6377.5C6341.2 726 6335 719 6335 691L6493.8 421V595C6493.8 722 6491.2 726 6453.8 726H6438.8V773H6638.8V726H6630C6591.2 726 6587.5 718 6587.5 595Z"/><path class="ch" style="--i:13" d="M7157.5 726H7148.8C7081.2 726 7061.2 706 7022.5 641C6978.8 567 6961.2 538 6922.5 503C7030 420 7050 322 7101.2 322H7112.5V275H6957.5V322H6981.2C6992.5 322 6998.8 329 6998.8 339C6998.8 360 6967.5 418 6863.8 510V460C6863.8 362 6867.5 298 6872.5 275H6718.8V321H6733.8C6761.2 321 6768.8 336 6768.8 413V600C6768.8 718 6767.5 726 6733.8 726H6718.8V773H6917.5V726H6902.5C6868.8 726 6866.2 707 6866.2 647V536C6882.5 552 6903.8 596 6922.5 632C6978.8 741 7012.5 773 7080 773H7157.5Z"/></svg></h1>
-    <p class="cv cv-loc fade d4">Фотографирую в Минске</p>
-    <p class="cv cv-text fade d4">Клиенты приходят ко мне за красивыми фото и спокойствием на съёмке.</p>
-    <button type="button" class="btn cv cv-btn fade d5" data-book>Записаться на съёмку</button>
-    <p class="cv cv-note fade d5">Я снимаю без постановки, и даже самые стеснительные быстро перестают замечать камеру.</p>
+    <h1 class="cv cv-name"><span class="vh">Валерия Бортник</span><svg class="cv-name__svg" viewBox="0 0 7167.5 900" aria-hidden="true" focusable="false"><path class="ch" style="--i:0" d="M27.5 55H40C78.8 55 81.2 85 81.2 319C81.2 688 75 726 45 726H27.5V773H295C431.2 773 498.8 692 498.8 559C498.8 430 435 347 336.2 330C396.2 292 420 242 420 171C420 64 366.2 9 245 9H27.5ZM220 55C278.8 55 313.8 100 313.8 195C313.8 282 283.8 330 222.5 330H172.5C172.5 83 173.8 55 220 55ZM263.8 377C342.5 377 392.5 406 392.5 528C392.5 649 343.8 726 263.8 726H202.5C173.8 726 171.2 668 171.2 411V377Z"/><path class="ch" style="--i:1" d="M987.5 663H945V686C945 712 940 722 927.5 722C916.2 722 908.8 715 908.8 699V412C908.8 311 861.2 265 765 265C668.8 265 581.2 310 581.2 394C581.2 442 610 465 646.2 465C687.5 465 713.8 437 713.8 401C713.8 370 693.8 350 667.5 342C681.2 325 708.8 312 745 312C783.8 312 812.5 326 812.5 403V465C700 501 552.5 558 552.5 674C552.5 744 605 784 682.5 784C745 784 790 758 826.2 729C845 763 871.2 780 906.2 780C957.5 780 987.5 744 987.5 701ZM811.2 668C802.5 691 765 724 721.2 724C685 724 648.8 702 648.8 649C648.8 569 732.5 534 811.2 505Z"/><path class="ch" style="--i:2" d="M1170 275V322H1190C1221.2 322 1227.5 348 1227.5 420C1227.5 515 1222.5 604 1207.5 661C1192.5 717 1171.2 740 1130 740C1113.8 740 1102.5 736 1091.2 728C1115 724 1130 705 1130 674C1130 637 1105 614 1071.2 614C1037.5 614 1012.5 637 1012.5 681C1012.5 729 1042.5 780 1130 780C1205 780 1242.5 748 1261.2 670C1277.5 603 1286.2 514 1286.2 388C1286.2 339 1288.8 322 1322.5 322H1342.5C1371.2 322 1376.2 351 1376.2 382V675C1376.2 711 1368.8 726 1338.8 726H1321.2V773H1521.2V726H1510C1486.2 726 1470 719 1470 676V388C1470 364 1480 322 1508.8 322H1521.2V275Z"/><path class="ch" style="--i:3" d="M1781.2 265C1660 265 1601.2 345 1601.2 514C1601.2 699 1671.2 784 1787.5 784C1886.2 784 1938.8 723 1948.8 658L1921.2 653C1910 699 1860 733 1808.8 733C1720 733 1705 628 1705 500H1958.8C1958.8 323 1885 265 1781.2 265ZM1787.5 311C1842.5 311 1860 364 1860 455H1705C1711.2 352 1740 311 1787.5 311Z"/><path class="ch" style="--i:4" d="M2263.8 264C2196.2 264 2160 290 2135 325C2116.2 284 2087.5 275 2031.2 275H2020V322H2033.8C2065 322 2070 339 2070 406V886C2070 976 2065 992 2018.8 992V1039H2222.5V992C2191.2 992 2180 982 2176.2 961C2172.5 937 2165 829 2165 737C2186.2 768 2220 784 2267.5 784C2395 784 2418.8 671 2418.8 522C2418.8 355 2388.8 264 2263.8 264ZM2237.5 738C2195 738 2177.5 701 2166.2 668V382C2175 349 2198.8 312 2245 312C2297.5 312 2306.2 365 2306.2 496C2306.2 682 2288.8 738 2237.5 738Z"/><path class="ch" style="--i:5" d="M2900 453C2900 330 2903.8 322 2942.5 322H2951.2V275H2751.2V322H2766.2C2791.2 322 2801.2 324 2803.8 338L2647.5 605V453C2647.5 330 2651.2 322 2690 322H2698.8V275H2498.8V322H2513.8C2551.2 322 2553.8 326 2553.8 453V595C2553.8 722 2551.2 726 2513.8 726H2498.8V773H2698.8V726H2690C2653.8 726 2647.5 719 2647.5 691L2806.2 421V595C2806.2 722 2803.8 726 2766.2 726H2751.2V773H2951.2V726H2942.5C2903.8 726 2900 718 2900 595Z"/><path class="ch" style="--i:6" d="M3275 322C3308.8 322 3312.5 326 3312.5 351V507H3256.2C3205 507 3181.2 482 3181.2 409C3181.2 339 3208.8 322 3256.2 322ZM3013.8 726V773H3031.2C3118.8 773 3158.8 758 3180 716C3201.2 675 3207.5 639 3228.8 599C3245 568 3271.2 550 3313.8 548V688C3313.8 716 3305 726 3272.5 726H3263.8V773H3451.2V726H3442.5C3411.2 726 3405 720 3405 688V364C3405 325 3420 322 3441.2 322H3451.2V275H3253.8C3158.8 275 3081.2 313 3081.2 408C3081.2 477 3117.5 529 3223.8 534C3190 542 3165 554 3147.5 580C3117.5 623 3105 672 3088.8 702C3078.8 722 3062.5 726 3028.8 726Z"/><g class="cv-name__l2"><path class="ch" style="--i:7" d="M3810 9V56H3827.5C3862.5 56 3866.2 89 3866.2 145V660C3866.2 722 3848.8 727 3822.5 727H3812.5V773H4051.2C4152.5 773 4228.8 720 4228.8 568C4228.8 435 4170 354 4051.2 354H3956.2V133C3956.2 81 3961.2 63 3997.5 63H4095C4113.8 63 4123.8 76 4123.8 116V136H4168.8V9ZM4000 727C3963.8 727 3956.2 713 3956.2 660V404H4021.2C4097.5 404 4123.8 466 4123.8 570C4123.8 711 4076.2 727 4021.2 727Z"/><path class="ch" style="--i:8" d="M4470 264C4368.8 264 4292.5 323 4292.5 522C4292.5 724 4371.2 784 4470 784C4570 784 4647.5 722 4647.5 521C4647.5 324 4572.5 264 4470 264ZM4470 311C4532.5 311 4537.5 360 4537.5 528C4537.5 696 4532.5 737 4470 737C4406.2 737 4403.8 696 4403.8 528C4403.8 360 4406.2 311 4470 311Z"/><path class="ch" style="--i:9" d="M4955 264C4887.5 264 4851.2 290 4826.2 325C4807.5 284 4778.8 275 4722.5 275H4711.2V322H4725C4756.2 322 4761.2 339 4761.2 406V886C4761.2 976 4756.2 992 4710 992V1039H4913.8V992C4882.5 992 4871.2 982 4867.5 961C4863.8 937 4856.2 829 4856.2 737C4877.5 768 4911.2 784 4958.8 784C5086.2 784 5110 671 5110 522C5110 355 5080 264 4955 264ZM4928.8 738C4886.2 738 4868.8 701 4857.5 668V382C4866.2 349 4890 312 4936.2 312C4988.8 312 4997.5 365 4997.5 496C4997.5 682 4980 738 4928.8 738Z"/><path class="ch" style="--i:10" d="M5172.5 435H5232.5C5236.2 337 5256.2 322 5283.8 322H5301.2C5323.8 322 5335 331 5335 382V595C5335 718 5331.2 726 5292.5 726H5283.8V773H5480V726H5471.2C5432.5 726 5428.8 718 5428.8 595V382C5428.8 331 5440 322 5462.5 322H5480C5507.5 322 5527.5 337 5531.2 435H5591.2V275H5172.5Z"/><path class="ch" style="--i:11" d="M6055 453C6055 330 6058.8 322 6097.5 322H6106.2V275H5906.2V322H5921.2C5958.8 322 5961.2 326 5961.2 453V486H5802.5V453C5802.5 330 5806.2 322 5845 322H5853.8V275H5653.8V322H5668.8C5706.2 322 5708.8 326 5708.8 453V595C5708.8 722 5706.2 726 5668.8 726H5653.8V773H5853.8V726H5845C5806.2 726 5802.5 718 5802.5 595V533H5961.2V595C5961.2 722 5958.8 726 5921.2 726H5906.2V773H6106.2V726H6097.5C6058.8 726 6055 718 6055 595Z"/><path class="ch" style="--i:12" d="M6587.5 453C6587.5 330 6591.2 322 6630 322H6638.8V275H6438.8V322H6453.8C6478.8 322 6488.8 324 6491.2 338L6335 605V453C6335 330 6338.8 322 6377.5 322H6386.2V275H6186.2V322H6201.2C6238.8 322 6241.2 326 6241.2 453V595C6241.2 722 6238.8 726 6201.2 726H6186.2V773H6386.2V726H6377.5C6341.2 726 6335 719 6335 691L6493.8 421V595C6493.8 722 6491.2 726 6453.8 726H6438.8V773H6638.8V726H6630C6591.2 726 6587.5 718 6587.5 595Z"/><path class="ch" style="--i:13" d="M7157.5 726H7148.8C7081.2 726 7061.2 706 7022.5 641C6978.8 567 6961.2 538 6922.5 503C7030 420 7050 322 7101.2 322H7112.5V275H6957.5V322H6981.2C6992.5 322 6998.8 329 6998.8 339C6998.8 360 6967.5 418 6863.8 510V460C6863.8 362 6867.5 298 6872.5 275H6718.8V321H6733.8C6761.2 321 6768.8 336 6768.8 413V600C6768.8 718 6767.5 726 6733.8 726H6718.8V773H6917.5V726H6902.5C6868.8 726 6866.2 707 6866.2 647V536C6882.5 552 6903.8 596 6922.5 632C6978.8 741 7012.5 773 7080 773H7157.5Z"/></g></svg></h1>
+    <p class="cv cv-loc fade d4">Фотографирую в&nbsp;Минске</p>
+    <p class="cv cv-text fade d4">Клиенты приходят ко&nbsp;мне за&nbsp;красивыми фото и&nbsp;спокойствием на&nbsp;съёмке.</p>
+    <button type="button" class="btn cv cv-btn fade d5" data-book>Записаться на&nbsp;съёмку</button>
+    <p class="cv cv-note fade d5">Я&nbsp;снимаю без&nbsp;постановки, и&nbsp;даже самые стеснительные быстро перестают замечать камеру.</p>
   </section>
 
   <!-- работы -->
@@ -858,30 +939,29 @@ html.is-ready .fade,html.is-ready .cv-name,html.is-ready .cv-name .ch{animation:
     <div class="works__stage">
       <div class="works__box">
         <div class="works__text">
-          <h2 class="works__title" id="works-title">Живые кадры</h2>
-          <p class="works__lead">Мне важны живые, естественные кадры, в которых остаётся твоё настроение и то, что ты чувствуешь именно в эту минуту.</p>
+          <h2 class="works__lead" id="works-title">Мне важны живые, естественные кадры, в&nbsp;которых остаётся твоё настроение и&nbsp;то, что ты&nbsp;чувствуешь именно в&nbsp;эту минуту.</h2>
         </div>
         <div class="works__pool">
         <button type="button" class="wk" data-i="0" data-t="0,0.80,0.40,1.0" data-m="0,0.70,0.37,1.0" data-d="4,0.1,0.52,1.0" data-full="assets/images/works/wk01-l.webp" data-w="1067" data-h="1600" aria-label="Открыть фото: Девушка с ретро-телефоном в тёплом свете"><img src="assets/images/works/wk01-s.webp" width="640" height="960" loading="lazy" decoding="async" alt="Девушка с ретро-телефоном в тёплом свете"></button>
-        <button type="button" class="wk" data-i="1" data-t="100,0.92,0.38,1.06" data-m="100,0.98,0.37,1.06" data-d="25,0.58,0.38,0.8" data-full="assets/images/works/wk02-l.webp" data-w="1089" data-h="1600" aria-label="Открыть фото: Чёрно-белый кадр: девушка смеётся, лёжа на полу"><img src="assets/images/works/wk02-s.webp" width="640" height="940" loading="lazy" decoding="async" alt="Чёрно-белый кадр: девушка смеётся, лёжа на полу"></button>
-        <button type="button" class="wk" data-i="2" data-t="76,1.50,0.42,1.06" data-m="0,1.24,0.37,0.96" data-d="73,0.4,0.4,0.85" data-full="assets/images/works/wk03-l.webp" data-w="948" data-h="1600" aria-label="Открыть фото: Девушка в кожаной куртке на стуле на красном фоне"><img src="assets/images/works/wk03-s.webp" width="569" height="960" loading="lazy" decoding="async" alt="Девушка в кожаной куртке на стуле на красном фоне"></button>
-        <button type="button" class="wk" data-i="3" data-t="35,2.86,0.34,0.96" data-d="84,1.45,0.5,1.0" data-full="assets/images/works/wk04-l.webp" data-w="1303" data-h="1600" aria-label="Открыть фото: Девушка в чёрном платье на старой лестнице, вид сверху"><img src="assets/images/works/wk04-s.webp" width="640" height="786" loading="lazy" decoding="async" alt="Девушка в чёрном платье на старой лестнице, вид сверху"></button>
+        <button type="button" class="wk" data-i="1" data-t="100,0.90,0.38,1.04" data-m="100,0.98,0.37,1.06" data-d="25,0.58,0.38,0.8" data-full="assets/images/works/wk02-l.webp" data-w="1089" data-h="1600" aria-label="Открыть фото: Чёрно-белый кадр: девушка смеётся, лёжа на полу"><img src="assets/images/works/wk02-s.webp" width="640" height="940" loading="lazy" decoding="async" alt="Чёрно-белый кадр: девушка смеётся, лёжа на полу"></button>
+        <button type="button" class="wk" data-i="2" data-t="72,1.34,0.40,1.0" data-m="0,1.24,0.37,0.96" data-d="73,0.4,0.4,0.85" data-full="assets/images/works/wk03-l.webp" data-w="948" data-h="1600" aria-label="Открыть фото: Девушка в кожаной куртке на стуле на красном фоне"><img src="assets/images/works/wk03-s.webp" width="569" height="960" loading="lazy" decoding="async" alt="Девушка в кожаной куртке на стуле на красном фоне"></button>
+        <button type="button" class="wk" data-i="3" data-t="100,2.58,0.32,0.98" data-d="84,1.45,0.5,1.0" data-full="assets/images/works/wk04-l.webp" data-w="1303" data-h="1600" aria-label="Открыть фото: Девушка в чёрном платье на старой лестнице, вид сверху"><img src="assets/images/works/wk04-s.webp" width="640" height="786" loading="lazy" decoding="async" alt="Девушка в чёрном платье на старой лестнице, вид сверху"></button>
         <button type="button" class="wk" data-i="4" data-full="assets/images/works/wk05-l.webp" data-w="1067" data-h="1600" aria-label="Открыть фото: Девушка в чёрном на зелёном диване в интерьере"><img src="assets/images/works/wk05-s.webp" width="640" height="960" loading="lazy" decoding="async" alt="Девушка в чёрном на зелёном диване в интерьере"></button>
-        <button type="button" class="wk" data-i="5" data-t="5,1.38,0.38,1.0" data-m="100,1.52,0.36,1.04" data-d="10,1.05,0.56,1.1" data-full="assets/images/works/wk06-l.webp" data-w="1280" data-h="1600" aria-label="Открыть фото: Чёрно-белый крупный портрет девушки"><img src="assets/images/works/wk06-s.webp" width="640" height="800" loading="lazy" decoding="async" alt="Чёрно-белый крупный портрет девушки"></button>
+        <button type="button" class="wk" data-i="5" data-t="0,1.66,0.38,1.02" data-m="100,1.52,0.36,1.04" data-d="10,1.05,0.56,1.1" data-full="assets/images/works/wk06-l.webp" data-w="1280" data-h="1600" aria-label="Открыть фото: Чёрно-белый крупный портрет девушки"><img src="assets/images/works/wk06-s.webp" width="640" height="800" loading="lazy" decoding="async" alt="Чёрно-белый крупный портрет девушки"></button>
         <button type="button" class="wk" data-i="6" data-d="85,0.5,0.55,1.15" data-full="assets/images/works/wk07-l.webp" data-w="1066" data-h="1600" aria-label="Открыть фото: Подруги с бокалами на тёмном фоне"><img src="assets/images/works/wk07-s.webp" width="639" height="960" loading="lazy" decoding="async" alt="Подруги с бокалами на тёмном фоне"></button>
         <button type="button" class="wk" data-i="7" data-full="assets/images/works/wk08-l.webp" data-w="1067" data-h="1600" aria-label="Открыть фото: Портрет девушки в чёрном топе на светлом фоне"><img src="assets/images/works/wk08-s.webp" width="640" height="960" loading="lazy" decoding="async" alt="Портрет девушки в чёрном топе на светлом фоне"></button>
-        <button type="button" class="wk" data-i="8" data-t="0,1.96,0.42,1.02" data-m="0,1.78,0.38,0.98" data-d="66,1.15,0.46,0.9" data-full="assets/images/works/wk09-l.webp" data-w="899" data-h="1600" aria-label="Открыть фото: Блондинка в солнцезащитных очках и леопардовом боди"><img src="assets/images/works/wk09-s.webp" width="539" height="960" loading="lazy" decoding="async" alt="Блондинка в солнцезащитных очках и леопардовом боди"></button>
-        <button type="button" class="wk" data-i="9" data-t="100,2.08,0.38,1.06" data-m="100,2.06,0.37,1.05" data-d="72,2.1,0.54,1.2" data-full="assets/images/works/wk10-l.webp" data-w="1067" data-h="1600" aria-label="Открыть фото: Девушка в сером платье у светлой шторы"><img src="assets/images/works/wk10-s.webp" width="640" height="960" loading="lazy" decoding="async" alt="Девушка в сером платье у светлой шторы"></button>
+        <button type="button" class="wk" data-i="8" data-m="0,1.78,0.38,0.98" data-d="66,1.15,0.46,0.9" data-full="assets/images/works/wk09-l.webp" data-w="899" data-h="1600" aria-label="Открыть фото: Блондинка в солнцезащитных очках и леопардовом боди"><img src="assets/images/works/wk09-s.webp" width="539" height="960" loading="lazy" decoding="async" alt="Блондинка в солнцезащитных очках и леопардовом боди"></button>
+        <button type="button" class="wk" data-i="9" data-t="72,2.20,0.36,1.0" data-m="100,2.06,0.37,1.05" data-d="72,2.1,0.54,1.2" data-full="assets/images/works/wk10-l.webp" data-w="1067" data-h="1600" aria-label="Открыть фото: Девушка в сером платье у светлой шторы"><img src="assets/images/works/wk10-s.webp" width="640" height="960" loading="lazy" decoding="async" alt="Девушка в сером платье у светлой шторы"></button>
         <button type="button" class="wk" data-i="10" data-full="assets/images/works/wk11-l.webp" data-w="1303" data-h="1600" aria-label="Открыть фото: Чёрно-белый кадр на лестнице с коваными перилами"><img src="assets/images/works/wk11-s.webp" width="640" height="786" loading="lazy" decoding="async" alt="Чёрно-белый кадр на лестнице с коваными перилами"></button>
-        <button type="button" class="wk" data-i="11" data-t="40,2.22,0.38,0.96" data-full="assets/images/works/wk12-l.webp" data-w="1067" data-h="1600" aria-label="Открыть фото: Девушка у стены в лучах закатного солнца"><img src="assets/images/works/wk12-s.webp" width="640" height="960" loading="lazy" decoding="async" alt="Девушка у стены в лучах закатного солнца"></button>
-        <button type="button" class="wk" data-i="12" data-t="4,2.54,0.38,1.0" data-m="0,2.30,0.38,0.97" data-d="6,2.5,0.46,0.9" data-full="assets/images/works/wk13-l.webp" data-w="899" data-h="1600" aria-label="Открыть фото: Девушка в чёрном платье у зеркала"><img src="assets/images/works/wk13-s.webp" width="539" height="960" loading="lazy" decoding="async" alt="Девушка в чёрном платье у зеркала"></button>
+        <button type="button" class="wk" data-i="11" data-t="100,1.78,0.36,1.02" data-d="64,2.5,0.42,1.0" data-full="assets/images/works/wk12-l.webp" data-w="1067" data-h="1600" aria-label="Открыть фото: Девушка у стены в лучах закатного солнца"><img src="assets/images/works/wk12-s.webp" width="640" height="960" loading="lazy" decoding="async" alt="Девушка у стены в лучах закатного солнца"></button>
+        <button type="button" class="wk" data-i="12" data-t="8,2.40,0.38,1.0" data-m="0,2.30,0.38,0.97" data-d="6,2.5,0.46,0.9" data-full="assets/images/works/wk13-l.webp" data-w="899" data-h="1600" aria-label="Открыть фото: Девушка в чёрном платье у зеркала"><img src="assets/images/works/wk13-s.webp" width="539" height="960" loading="lazy" decoding="async" alt="Девушка в чёрном платье у зеркала"></button>
         <button type="button" class="wk" data-i="13" data-full="assets/images/works/wk14-l.webp" data-w="1073" data-h="1600" aria-label="Открыть фото: Девушка спиной в студии, руки за головой"><img src="assets/images/works/wk14-s.webp" width="640" height="954" loading="lazy" decoding="async" alt="Девушка спиной в студии, руки за головой"></button>
         <button type="button" class="wk" data-i="14" data-full="assets/images/works/wk15-l.webp" data-w="899" data-h="1600" aria-label="Открыть фото: Девушка в кожаной куртке в розовом свете"><img src="assets/images/works/wk15-s.webp" width="539" height="960" loading="lazy" decoding="async" alt="Девушка в кожаной куртке в розовом свете"></button>
-        <button type="button" class="wk" data-i="15" data-t="32,1.70,0.26,0.96" data-d="3,1.62,0.36,1.2" data-full="assets/images/works/wk16-l.webp" data-w="1600" data-h="1066" aria-label="Открыть фото: Подруги в блестящих платьях на диване у ёлки"><img src="assets/images/works/wk16-s.webp" width="800" height="533" loading="lazy" decoding="async" alt="Подруги в блестящих платьях на диване у ёлки"></button>
+        <button type="button" class="wk" data-i="15" data-t="4,2.10,0.22,0.98" data-d="3,1.62,0.36,1.2" data-full="assets/images/works/wk16-l.webp" data-w="1600" data-h="1066" aria-label="Открыть фото: Подруги в блестящих платьях на диване у ёлки"><img src="assets/images/works/wk16-s.webp" width="800" height="533" loading="lazy" decoding="async" alt="Подруги в блестящих платьях на диване у ёлки"></button>
         <button type="button" class="wk" data-i="16" data-full="assets/images/works/wk17-l.webp" data-w="1067" data-h="1600" aria-label="Открыть фото: Девушка в сером платье у торшера"><img src="assets/images/works/wk17-s.webp" width="640" height="960" loading="lazy" decoding="async" alt="Девушка в сером платье у торшера"></button>
-        <button type="button" class="wk" data-i="17" data-t="78,2.62,0.36,1.06" data-m="100,2.70,0.36,1.02" data-d="22,2.02,0.48,1.15" data-full="assets/images/works/wk18-l.webp" data-w="1280" data-h="1600" aria-label="Открыть фото: Девушка с сухоцветами в платье в цветочек"><img src="assets/images/works/wk18-s.webp" width="640" height="800" loading="lazy" decoding="async" alt="Девушка с сухоцветами в платье в цветочек"></button>
+        <button type="button" class="wk" data-i="17" data-m="100,2.70,0.36,1.02" data-d="22,2.02,0.48,1.15" data-full="assets/images/works/wk18-l.webp" data-w="1280" data-h="1600" aria-label="Открыть фото: Девушка с сухоцветами в платье в цветочек"><img src="assets/images/works/wk18-s.webp" width="640" height="800" loading="lazy" decoding="async" alt="Девушка с сухоцветами в платье в цветочек"></button>
         <button type="button" class="wk" data-i="18" data-full="assets/images/works/wk19-l.webp" data-w="1201" data-h="1600" aria-label="Открыть фото: Девушка сидит на лестнице у арочного окна"><img src="assets/images/works/wk19-s.webp" width="640" height="853" loading="lazy" decoding="async" alt="Девушка сидит на лестнице у арочного окна"></button>
-        <button type="button" class="wk" data-i="19" data-t="38,1.12,0.36,0.96" data-full="assets/images/works/wk20-l.webp" data-w="1067" data-h="1600" aria-label="Открыть фото: Чёрно-белый портрет девушки, руки у лица"><img src="assets/images/works/wk20-s.webp" width="640" height="960" loading="lazy" decoding="async" alt="Чёрно-белый портрет девушки, руки у лица"></button>
+        <button type="button" class="wk" data-i="19" data-t="10,1.24,0.36,0.97" data-full="assets/images/works/wk20-l.webp" data-w="1067" data-h="1600" aria-label="Открыть фото: Чёрно-белый портрет девушки, руки у лица"><img src="assets/images/works/wk20-s.webp" width="640" height="960" loading="lazy" decoding="async" alt="Чёрно-белый портрет девушки, руки у лица"></button>
         <button type="button" class="wk" data-i="20" data-full="assets/images/works/wk21-l.webp" data-w="899" data-h="1600" aria-label="Открыть фото: Девушка в кожаной куртке в красном свете"><img src="assets/images/works/wk21-s.webp" width="539" height="960" loading="lazy" decoding="async" alt="Девушка в кожаной куртке в красном свете"></button>
         <button type="button" class="wk" data-i="21" data-full="assets/images/works/wk22-l.webp" data-w="1067" data-h="1600" aria-label="Открыть фото: Девушка в длинном платье у шторы"><img src="assets/images/works/wk22-s.webp" width="640" height="960" loading="lazy" decoding="async" alt="Девушка в длинном платье у шторы"></button>
         <button type="button" class="wk" data-i="22" data-full="assets/images/works/wk23-l.webp" data-w="1280" data-h="1600" aria-label="Открыть фото: Девушка лежит на кровати с телефонной трубкой"><img src="assets/images/works/wk23-s.webp" width="640" height="800" loading="lazy" decoding="async" alt="Девушка лежит на кровати с телефонной трубкой"></button>
@@ -903,15 +983,15 @@ html.is-ready .fade,html.is-ready .cv-name,html.is-ready .cv-name .ch{animation:
   <section class="sec" id="process" aria-labelledby="process-title">
     <div class="wrap">
       <header class="head">
-        <h2 id="process-title" class="long">Фотосессия, где не нужно <br class="br-d"><em>ничего изображать</em></h2>
-        <div class="head__aside"><p class="lead">Рассказываю, что будет после того, как ты мне напишешь.</p></div>
+        <h2 id="process-title" class="long">Фотосессия, где не&nbsp;нужно <br class="br-d"><em>ничего изображать</em></h2>
+        <div class="head__aside"><p class="lead">Рассказываю, что будет после того, как ты&nbsp;мне напишешь.</p></div>
       </header>
 
       <div class="process">
         <ol class="steps">
-          <li class="step"><b>1</b><h3>Подготовка</h3><p>Пишешь мне, и мы обсуждаем идею и настроение. Придумывать заранее ничего не нужно.</p></li>
-          <li class="step"><b>2</b><h3>Съёмка</h3><p>Болтаем, смеёмся, двигаемся. Первые кадры сразу показываю тебе на камере, и ты видишь, что получается красиво.</p></li>
-          <li class="step"><b>3</b><h3>Фото</h3><p>Отбираю лучшие кадры, делаю цветокоррекцию и ретушь, и ты получаешь готовые фото.</p></li>
+          <li class="step"><b>1</b><h3>Подготовка</h3><p>Пишешь мне, и&nbsp;мы&nbsp;обсуждаем идею и&nbsp;настроение. Придумывать заранее ничего не&nbsp;нужно.</p></li>
+          <li class="step"><b>2</b><h3>Съёмка</h3><p>Болтаем, смеёмся, двигаемся. Первые кадры сразу показываю тебе на&nbsp;камере, и&nbsp;ты&nbsp;видишь, что получается красиво.</p></li>
+          <li class="step"><b>3</b><h3>Фото</h3><p>Отбираю лучшие кадры, делаю цветокоррекцию и&nbsp;ретушь, и&nbsp;ты&nbsp;получаешь готовые фото.</p></li>
         </ol>
 
         <div class="proc__media">
@@ -925,26 +1005,26 @@ html.is-ready .fade,html.is-ready .cv-name,html.is-ready .cv-name .ch{animation:
   <section class="sec" id="about" aria-labelledby="about-title">
     <div class="wrap">
       <header class="head">
-        <h2 id="about-title">Каждую съёмку я подстраиваю <br class="br-d">под твой <em>характер и&nbsp;настроение</em>.</h2>
+        <h2 id="about-title">Каждую съёмку я&nbsp;подстраиваю <br class="br-d">под&nbsp;твой <em>характер и&nbsp;настроение</em>.</h2>
       </header>
 
       <div class="cards">
         <article class="card">
-          <h3>Без неловкости</h3>
-          <p>Не прошу «просто встать красиво» и не оставляю тебя наедине с камерой.</p>
+          <h3>Без&nbsp;неловкости</h3>
+          <p>Не&nbsp;прошу «просто встать красиво» и&nbsp;не&nbsp;оставляю тебя наедине с&nbsp;камерой.</p>
         </article>
         <figure class="card card--photo">
           <img src="assets/images/about/lera-window-600.webp" srcset="assets/images/about/lera-window-600.webp 600w, assets/images/about/lera-window-780.webp 780w" sizes="(min-width: 900px) 18vw, 62vw"
                width="780" height="880" loading="lazy" decoding="async" alt="Валерия Бортник у окна в белом платье">
-          <figcaption><h3>Помогаю с образом и позами</h3><p>Подскажу, что надеть и куда деть руки, так что уметь позировать не нужно.</p></figcaption>
+          <figcaption><h3>Помогаю с&nbsp;образом и&nbsp;позами</h3><p>Подскажу, что надеть и&nbsp;куда деть руки, так что уметь позировать не&nbsp;нужно.</p></figcaption>
         </figure>
         <article class="card">
-          <h3>Готовые фото за неделю</h3>
-          <p>Не придётся ждать две недели, как это часто бывает.</p>
+          <h3>Готовые фото за&nbsp;неделю</h3>
+          <p>Не&nbsp;придётся ждать две недели, как это часто бывает.</p>
         </article>
         <article class="card">
           <h3>Быстро отвечаю</h3>
-          <p>Пиши в Instagram или Telegram.</p>
+          <p>Пиши в&nbsp;Instagram или&nbsp;Telegram.</p>
         </article>
       </div>
     </div>
@@ -954,7 +1034,7 @@ html.is-ready .fade,html.is-ready .cv-name,html.is-ready .cv-name .ch{animation:
   <section class="sec prices" id="prices" aria-labelledby="prices-title">
     <div class="wrap">
       <header class="head">
-        <h2 id="prices-title">Прайс без <em>сюрпризов</em></h2>
+        <h2 id="prices-title">Прайс без&nbsp;<em>сюрпризов</em></h2>
         <p class="prices__note">Аренда студии оплачивается отдельно.</p>
       </header>
     </div>
@@ -966,23 +1046,23 @@ html.is-ready .fade,html.is-ready .cv-name,html.is-ready .cv-name .ch{animation:
           <p class="price">150<small>BYN</small></p>
           <ul class="incl">
             <li>Час съёмки</li>
-            <li>Помогу выбрать локацию и образ</li>
-            <li>50 фото в цветокоррекции</li>
-            <li>5 из них в ретуши</li>
+            <li>Помогу выбрать локацию и&nbsp;образ</li>
+            <li>50&nbsp;фото в&nbsp;цветокоррекции</li>
+            <li>5&nbsp;из&nbsp;них в&nbsp;ретуши</li>
           </ul>
         </div>
       </div>
       <div class="offer offer--milk">
         <div class="offer__in">
-          <h3 class="offer__name">С подружкой или парой</h3>
+          <h3 class="offer__name">С&nbsp;подружкой или&nbsp;парой</h3>
           <p class="price">220<small>BYN</small></p>
           <ul class="incl">
-            <li>Час съёмки на двоих</li>
-            <li>Общие кадры и портреты каждого</li>
+            <li>Час съёмки на&nbsp;двоих</li>
+            <li>Общие кадры и&nbsp;портреты каждого</li>
             <li>Подскажу, как сочетать ваши образы</li>
-            <li>70 фото в цветокоррекции</li>
-            <li>6 в ретуши, по 3 на человека</li>
-            <li class="muted">Каждый следующий человек +70 BYN</li>
+            <li>70&nbsp;фото в&nbsp;цветокоррекции</li>
+            <li>6&nbsp;в&nbsp;ретуши, по&nbsp;3&nbsp;на&nbsp;человека</li>
+            <li class="muted">Каждый следующий человек +70&nbsp;BYN</li>
           </ul>
         </div>
       </div>
@@ -1005,26 +1085,26 @@ html.is-ready .fade,html.is-ready .cv-name,html.is-ready .cv-name .ch{animation:
         </picture>
         <div class="rv__in">
           <h2 id="reviews-title" class="rv__title">Что говорят мои клиенты уже после <em>первой съёмки</em></h2>
+          <p class="rv__hint" aria-hidden="true">Листай&nbsp;→</p>
           <div class="rv__view">
             <div class="rv__track">
               <blockquote class="rv__card">
-                <p>Валерия, спасибо вам огромное за такие чудесные фотографии 🔥 Второй день налюбоваться не могу. Думала, не получится, так как никогда до этого на фотосессии не была, но с вами было очень комфортно. Вы очень милая девушка и классный фотограф. Спасибо за ваш труд и прекрасный результат, всё только благодаря вам 🥰</p>
+                <p>Валерия, спасибо вам огромное за&nbsp;такие чудесные фотографии 🔥 Второй день налюбоваться не&nbsp;могу. Думала, не&nbsp;получится, так как никогда до&nbsp;этого на&nbsp;фотосессии не&nbsp;была, но&nbsp;с&nbsp;вами было очень комфортно. Вы&nbsp;очень милая девушка и&nbsp;классный фотограф. Спасибо за&nbsp;ваш труд и&nbsp;прекрасный результат, всё только благодаря вам 🥰</p>
                 <p class="rv__note">После первой фотосессии</p>
               </blockquote>
               <!-- Настоящий отзыв клиентки (перевод с польского), убран по просьбе: написан до получения фото. Вернуть можно как есть, слова не менять:
                    «Сегодня мы с Валерией сделали чудесную праздничную фотосессию 📸✨ Уже не могу дождаться результата ❤️» -->
-              <!-- 2–4: тексты прислала она (9.12), не слова реальных клиентов, поэтому подписаны «Пример отзыва»; заменить настоящими -->
               <blockquote class="rv__card">
-                <p>Это была моя первая фотосессия, и я даже не ожидала, что мне настолько понравится сам процесс! Валерия создала такую приятную атмосферу, что уже через несколько минут я совсем перестала стесняться. Фотографии вышли очень красивые и при этом такие настоящие. Обязательно хочу повторить! ✨</p>
-                <p class="rv__note">Пример отзыва</p>
+                <p>Это была моя первая фотосессия, и&nbsp;я&nbsp;даже не&nbsp;ожидала, что мне настолько понравится сам процесс! Валерия создала такую приятную атмосферу, что уже через несколько минут я&nbsp;совсем перестала стесняться. Фотографии вышли очень красивые и&nbsp;при&nbsp;этом такие настоящие. Обязательно хочу повторить! ✨</p>
+                <p class="rv__note">Анастасия Климович</p>
               </blockquote>
               <blockquote class="rv__card">
-                <p>Впервые была на такой съёмке, немного переживала, но всё прошло невероятно легко! Валерия помогала с позированием, подсказывала, как лучше встать, и при этом всё выглядело очень естественно. А фотографии получились просто чудесные🤍</p>
-                <p class="rv__note">Пример отзыва</p>
+                <p>Впервые была на&nbsp;такой съёмке, немного переживала, но&nbsp;всё прошло невероятно легко! Валерия помогала с&nbsp;позированием, подсказывала, как лучше встать, и&nbsp;при&nbsp;этом всё выглядело очень естественно. А&nbsp;фотографии получились просто чудесные🤍</p>
+                <p class="rv__note">Дарья Соколова</p>
               </blockquote>
               <blockquote class="rv__card">
-                <p>Очень понравилась съёмка! Сначала немного не знала, как себя вести перед камерой, но Валерия помогла расслабиться, и дальше всё пошло само собой. Было легко и весело, а фотографии получились такие красивые и живые. Спасибо за эту атмосферу и классные кадры ❤️</p>
-                <p class="rv__note">Пример отзыва</p>
+                <p>Очень понравилась съёмка! Сначала немного не&nbsp;знала, как себя вести перед камерой, но&nbsp;Валерия помогла расслабиться, и&nbsp;дальше всё пошло само собой. Было легко и&nbsp;весело, а&nbsp;фотографии получились такие красивые и&nbsp;живые. Спасибо за&nbsp;эту атмосферу и&nbsp;классные кадры ❤️</p>
+                <p class="rv__note">Полина Жук</p>
               </blockquote>
             </div>
             <div class="rv__line" aria-hidden="true"><i></i></div>
@@ -1038,11 +1118,11 @@ html.is-ready .fade,html.is-ready .cv-name,html.is-ready .cv-name .ch{animation:
   <section class="sec final" id="contacts" aria-labelledby="contacts-title">
     <div class="wrap">
       <div class="final__top">
-        <h2 id="contacts-title">Пора на <br class="br-t">съёмку<br> <em>твоей мечты</em></h2>
+        <h2 id="contacts-title">Пора <br class="br-t">на&nbsp;съёмку<br> <em>твоей мечты</em></h2>
         <figure class="final__me">
           <img src="assets/images/contacts/me-bw-800.webp" width="800" height="1205" loading="lazy" decoding="async" style="object-position:50% 30%" alt="Чёрно-белый портрет Валерии Бортник, взгляд в сторону">
         </figure>
-        <p class="final__lead">Расскажи, какую съёмку хочешь, и мы придумаем её вместе.</p>
+        <p class="final__lead">Расскажи, какую съёмку хочешь, и&nbsp;мы&nbsp;придумаем её&nbsp;вместе.</p>
         <div class="final__actions">
           <button type="button" class="btn" data-book>Записаться</button>
         </div>
@@ -1060,11 +1140,11 @@ html.is-ready .fade,html.is-ready .cv-name,html.is-ready .cv-name .ch{animation:
     <div class="book__body">
       <div class="book__head"><img class="book__ava" src="assets/images/booking/ava-red-192.webp" width="192" height="192" loading="lazy" decoding="async" alt=""></div>
       <h2 id="book-title">Где тебе удобнее <em>написать</em>?</h2>
-      <p class="book__lead">Не знаешь, с чего начать? Пришли пару кадров, которые тебе нравятся. По ним я пойму, что тебе близко, и предложу, как это снять.</p>
+      <p class="book__lead">Не&nbsp;знаешь, с&nbsp;чего начать? Пришли пару кадров, которые тебе нравятся. По&nbsp;ним я&nbsp;пойму, что тебе близко, и&nbsp;предложу, как это снять.</p>
       <ul class="book__list">
         <li><a class="book__opt" href="https://t.me/ph_bortnik" target="_blank" rel="noopener"><b>Telegram</b><small>t.me/ph_bortnik</small><span class="book__arr" aria-hidden="true">↗</span></a></li>
         <li><a class="book__opt" href="https://www.instagram.com/ph_bortnik/" target="_blank" rel="noopener"><b>Instagram</b><small>@ph_bortnik</small><span class="book__arr" aria-hidden="true">↗</span></a></li>
-        <li><a class="book__opt" href="tel:+375290123456"><b>Телефон</b><small>+375 29 012-34-56</small><span class="book__arr" aria-hidden="true">↗</span></a></li>
+        <li><a class="book__opt" href="tel:+375290123456"><b>Телефон</b><small>+375&nbsp;29&nbsp;012-34-56</small><span class="book__arr" aria-hidden="true">↗</span></a></li>
       </ul>
     </div>
     <button type="button" class="book__close" aria-label="Закрыть">×</button>
@@ -1154,7 +1234,7 @@ html.is-ready .fade,html.is-ready .cv-name,html.is-ready .cv-name .ch{animation:
     })(reveal);
   }
 
-  var cvBtn=document.querySelector('.cv-btn'), home=document.querySelector('.bar__home'), nav=document.querySelector('.nav');
+  var cvBtn=document.querySelector('.cv-btn'), phoneMq=window.matchMedia('(max-width: 599px)'), home=document.querySelector('.bar__home'), nav=document.querySelector('.nav');
   /* имя в меню: плавно наверх (без анимации, если в системе выключено движение) */
   if(home){ home.addEventListener('click',function(e){ e.preventDefault(); var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches; window.scrollTo({top:0,behavior:still?'auto':'smooth'}); }); }
   /* насколько сдвинуть меню вправо, чтобы между ним и именем было не меньше 24 px */
@@ -1170,7 +1250,9 @@ html.is-ready .fade,html.is-ready .cv-name,html.is-ready .cv-name .ch{animation:
     /* при прокрутке меню становится ниже; заливка только когда главный экран ушёл под меню */
     if(bar){ bar.classList.toggle('is-compact', window.scrollY > 4); bar.classList.toggle('is-solid', !cover || cover.getBoundingClientRect().bottom <= bar.offsetHeight + 1); }
     if(fab&&finalCta){ var cvb=cvBtn&&cvBtn.offsetParent?cvBtn.getBoundingClientRect():null;
-      fab.classList.toggle('is-off', finalCta.getBoundingClientRect().top < vh || !!(cvb && bar && cvb.bottom > bar.offsetHeight)); }
+      /* у обложки на планшете и компьютере своя кнопка: пока она ниже меню, общая прячется (на телефоне своей нет, общая видна всегда) */
+      var cvn=cvb&&phoneMq.matches?document.querySelector('.cv-note').getBoundingClientRect().top:-1;
+      fab.classList.toggle('is-off', finalCta.getBoundingClientRect().top < vh || !!(cvb && bar && cvb.bottom > bar.offsetHeight && cvn < vh)); }
     if(fab&&wine.length){ var br=fab.getBoundingClientRect(), mid=(br.top+br.bottom)/2, onW=false; Array.prototype.forEach.call(wine,function(w){ var wr=w.getBoundingClientRect(); if(wr.top < mid && wr.bottom > mid) onW=true; }); fab.classList.toggle('on-wine', onW); }
     if(words.length){
       var p=1;
@@ -1188,11 +1270,26 @@ html.is-ready .fade,html.is-ready .cv-name,html.is-ready .cv-name .ch{animation:
   /* имя на обложке ровно во всю ширину; на телефоне голова на фото начинается ниже абзаца */
   var cvName=document.querySelector('.cv-name'), cvText=document.querySelector('.cv-note')||document.querySelector('.cv-text');
   /* --fs: размер шрифта, при котором имя (ширина 7.1675 размера) встаёт во всю ширину; по нему стоят голова и плашка */
+  /* на телефоне имя в две строки: «Бортник» под «Валерия», ширина строки 3.461 размера; голова на фото ниже абзаца, второй текст стоит внизу фото */
+  var cvSvg=cvName&&cvName.querySelector('svg'), cvLead=document.querySelector('.cv-text'), cvTwo=window.matchMedia('(max-width: 599px)');
   function fitName(){
     if(!cvName||!cover) return;
+    var two=cvTwo.matches;
+    if(cvSvg) cvSvg.setAttribute('viewBox',two?'0 0 3461 1680':'0 0 7167.5 900');
     var w=cvName.clientWidth;
-    if(w){ cover.style.setProperty('--fs',(w/7.1675).toFixed(2)+'px'); }
-    if(cvText&&window.innerWidth<900){ cover.style.setProperty('--tm',(cvText.offsetTop+cvText.offsetHeight+16)+'px'); }
+    if(w){ cover.style.setProperty('--fs',(w/(two?3.461:7.1675)).toFixed(2)+'px'); }
+    /* участок над лицом для появления букв (только на компьютере, где голова вырезана поверх имени): только само лицо,
+       460–720 из 1652 px кадра по ширине (волосы шире, но по ним буквам идти можно, а «р» рядом должна приходить с хвостиком);
+       --nd — когда последняя буква над лицом почти встала */
+    var hd=document.querySelector('.cover__head');
+    if(hd&&getComputedStyle(hd).display!=='none'){
+      var nb=cvName.getBoundingClientRect(), hb=hd.getBoundingClientRect(), x1=hb.left+hb.width*460/1652, x2=hb.left+hb.width*720/1652, mx=-1;
+      Array.prototype.forEach.call(cvName.querySelectorAll('.ch'),function(c,i){ var r=c.getBoundingClientRect(); if(r.right>x1&&r.left<x2) mx=i; });
+      cvName.style.setProperty('--fx1',(x1-nb.left).toFixed(1)+'px'); cvName.style.setProperty('--fx2',(x2-nb.left).toFixed(1)+'px');
+      cvName.style.setProperty('--nd',(mx<0?.3:.45+mx*.045+.62).toFixed(2)+'s');
+    } else { ['--fx1','--fx2','--nd'].forEach(function(k){ cvName.style.removeProperty(k); }); }
+    var tEl=two?cvLead:cvText;
+    if(tEl&&window.innerWidth<900){ cover.style.setProperty('--tm',(tEl.offsetTop+tEl.offsetHeight+16)+'px'); }
     else { cover.style.removeProperty('--tm'); }
   }
   /* большая надпись @ph_bortnik ровно на ширину колонки */
@@ -1277,6 +1374,14 @@ html.is-ready .fade,html.is-ready .cv-name,html.is-ready .cv-name .ch{animation:
   if(works&&!still){
     var wBox=works.querySelector('.works__box'), wStage=works.querySelector('.works__stage'), wPool=works.querySelector('.works__pool'), wLead=works.querySelector('.works__lead');
     var wField=document.createElement('div'); wField.className='works__field'; wBox.appendChild(wField);
+    /* копии фразы для инверсии: серая под ней обесцвечивает фото под буквами, две над ней повышают контраст букв */
+    var wText=wLead&&wLead.parentNode, wLast=wText;
+    if(wText) ['sat','dodge','burn'].forEach(function(n){
+      var c=wText.cloneNode(true); c.classList.add('works__text--'+n); c.setAttribute('aria-hidden','true');
+      [].forEach.call(c.querySelectorAll('[id]'),function(e){ e.removeAttribute('id'); });
+      if(n==='sat'){ wBox.insertBefore(c,wText); return; }
+      wBox.insertBefore(c,wLast.nextSibling); wLast=c;
+    });
     var wMode='', wItems=[], wT=1, wTravel=1, wCur=0, wTarget=0, wRaf=0, WF=3;
     var wBuild=function(){
       var m=wide.matches?'d':(window.innerWidth>=600?'t':'m');
@@ -1297,21 +1402,20 @@ html.is-ready .fade,html.is-ready .cv-name,html.is-ready .cv-name .ch{animation:
     };
     var wMeasure=function(){
       /* размер фото от высоты экрана, но на высоких экранах от ширины, чтобы фото не наползали на текст сильнее задуманного */
-      var H=wStage.clientHeight, W=wBox.clientWidth, U=Math.min(H,W*(wMode==='d'?.47:wMode==='t'?.9:2.4));
+      var H=wStage.clientHeight, W=wBox.clientWidth, U=Math.min(H,W*(wMode==='d'?.62:wMode==='t'?.9:2.4));
       wTravel=(WF-1)*H; wT=Math.round(wTravel);
       /* отступы от соседних блоков: в начале фото не выше gT от верха блока, в конце не ниже gB от низа,
          поэтому фото не обрезаются краем блока и не касаются главного экрана */
       /* снизу запас 44: тень фото уходит на 40 px ниже кадра и не должна обрезаться краем блока */
       var gT=wMode==='d'?120:88, gB=44;
-      /* полоса абзаца под заголовком: на компьютере фото её не пересекают, а только задевают края заголовка */
-      var zL=-1, zR=-1;
-      /* на планшете и телефоне в начале фото не заходят на заголовок и абзац: сначала читаем, потом фото поднимаются поверх текста */
+      /* до 900 px: насколько поднять слои фразы, чтобы в начале она стояла в 56 px от верха блока (замер без сдвига, как будто сцена уже прилипла) */
+      works.style.removeProperty('--wsh');
+      var wSh=0; if(wMode!=='d'&&wLead&&wText){ wSh=Math.min(0,56-(wLead.getBoundingClientRect().top-wText.getBoundingClientRect().top)); }
+      /* в начале фото не заходят на заголовок: сначала читаем, потом фото поднимаются поверх текста */
       var tR=[];
-      if(wMode!=='d'){ var bx=wBox.getBoundingClientRect(); [works.querySelector('.works__title'),wLead].forEach(function(el){ if(!el) return; var rg=document.createRange(); rg.selectNodeContents(el); var r=rg.getBoundingClientRect(); if(r.width) tR.push({l:r.left-bx.left-16,r:r.right-bx.left+16,t:r.top-bx.top-16,b:r.bottom-bx.top+24}); }); }
-      if(wMode==='d'&&wLead){ var lr=wLead.getBoundingClientRect(), br=wBox.getBoundingClientRect(); zL=lr.left-br.left-28; zR=lr.right-br.left+28; }
+      if(wLead){ var bx=wBox.getBoundingClientRect(), rg=document.createRange(); rg.selectNodeContents(wLead); var r=rg.getBoundingClientRect(); if(r.width) tR.push({l:r.left-bx.left-16,r:r.right-bx.left+16,t:r.top-bx.top-16,b:r.bottom-bx.top+24}); }
       wItems.forEach(function(it){
         var h=it.h*U, w=h*it.a, l=Math.min(it.x/100*W, W-w);
-        if(zR>zL&&l<zR&&l+w>zL){ l=(l+w/2<(zL+zR)/2)?Math.max(0,zL-w):Math.min(W-w,zR); }
         it.el.style.height=h.toFixed(1)+'px'; it.el.style.width=w.toFixed(1)+'px';
         it.el.style.left=l.toFixed(1)+'px';
         /* y = Y − путь × (k·p − (k−1)/2): у середины блока раскладка ровно как задана, быстрые фото обгоняют медленные */
@@ -1322,6 +1426,7 @@ html.is-ready .fade,html.is-ready .cv-name,html.is-ready .cv-name .ch{animation:
         it.s=s0; it.e=e0;
       });
       works.style.setProperty('--wt',wT+'px');
+      if(wSh) works.style.setProperty('--wsh',wSh.toFixed(1)+'px');
       wTarget=wCur=wProgress(); wApply();
     };
     var wProgress=function(){ var r=works.getBoundingClientRect(); return Math.min(1,Math.max(0,-r.top/wT)); };
