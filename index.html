@@ -510,6 +510,8 @@ html.is-ready .fade,html.is-ready .cv-name,html.is-ready .cv-name .ch{animation:
   .final__top{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"h" "lead" "act" "me";gap:var(--sp-near) 0;align-items:start}
   .final__lead{max-width:none}
   .final__me{margin:calc(var(--sp-head) - var(--sp-near)) calc(-1 * var(--gr)) 0 calc(-1 * var(--gl))}
+  /* её решение 10.12: линии над ником на телефоне нет, край фото уже отделяет; ник ближе к фото */
+  .final__top{margin-bottom:var(--sp-near)}
 }
 .giant{display:block;font:400 var(--h2a)/1 var(--f-brand);letter-spacing:.01em;text-decoration:none;white-space:nowrap;
   padding-top:12px;padding-bottom:.06em;border-top:1px solid var(--ink)}
@@ -517,6 +519,7 @@ html.is-ready .fade,html.is-ready .cv-name,html.is-ready .cv-name .ch{animation:
 /* ник шрифтом заголовков ровно во всю ширину (скрипт подгоняет размер), это фишка финала; винный, при наведении темнеет, как кнопка */
 .giant span{color:var(--wine);transition:color .2s}
 .giant:hover span{color:var(--wine-2)}
+@media (max-width:599px){ .giant{border-top:0;padding-top:0} }
 
 /* ---------- планшет: фото рядом с текстом, а не на всю ширину ---------- */
 @media (min-width:560px) and (max-width:899px){
